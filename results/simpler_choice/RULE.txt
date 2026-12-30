@@ -1,0 +1,17 @@
+Written before any full fit of this test was started (time below is the machine's clock).
+
+QUESTION. PatchTies keeps a pair of patches only if at least two places, 45 or more voxels apart, agree on the count (the vote), and leaves out links that contradict stronger ones. Does this choice of links help in a full fit, compared with a simpler choice: the 2,474 single places with the best scores, without the vote and without the check for contradictions?
+
+ALREADY KNOWN. In short CPU fits of 1,200 steps the simpler choice got slightly more hand-marked pairs right at all three seeds: 605, 627 and 600 of 1,244, against 595, 608 and 593 with our links and 538, 551 and 536 without links. The differences were within chance.
+
+FITS. z 8,500 to 9,000 of PHerc. Paris 4, 30,000 steps, same harness, patches, overlaps, normals, shell, winding inference store and settings as the published fits, shell_min_confidence at villa's default 0.25. Links: study/links/uncoupled_strict_085-anchors.csv unchanged (made 29 Dec, 17:09), with our counts, 2,474 links. Seeds 101 and 211. No other seed, no other choice of links.
+
+NUMBER THAT DECIDES. Hand-marked pairs with the right count, of 1,244 in 24 groups, our links (published fits) minus the simpler choice, mean of the two seeds, 95 % interval from 20,000 resamplings of whole groups (numpy default_rng(0), results/table.py).
+  interval above zero   the vote helps
+  interval holds zero   "the simpler choice did as well within the error, the vote has not shown a gain in a fit"
+  interval below zero   the simpler choice is better, and the README says so first in this section
+Also reported, deciding nothing: simpler choice minus no links, held-out patches, fibre traces, and how often single links of both choices agree with hand marks.
+Whatever comes out goes into the README. A crashed fit is started again with the same command. If a fit is not finished in time, that is said.
+Wed 30 Dec 2026 07:21:57 AM PST
+
+Added 30 Dec 2026 before the first full fit. The harness takes only files called consensus_strict_085-*, so the two files of the simpler choice lie unchanged under that name in fits_choice/links (checksums equal those of the originals). The start was tested on the CPU without a training step.

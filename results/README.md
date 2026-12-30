@@ -11,6 +11,7 @@
 | `fibre_traces_input/` | The main test with the team's automatic fibre traces as one more input | `none`, `links` |
 | `imported_file/` | The main test done as the front page says: the link file imported into a villa store, then villa's own `fit_spiral.py` | `none`, `links`, `unnamed` (seed 101) |
 | `second_section/` | z 15,300 to 15,800, 2,053 links from `links/second_section_z15000-16000.csv` | `none`, `links` |
+| `simpler_choice/` | The main test with 2,474 links at places chosen in a simpler way ([the links](simpler_choice/links.csv)) | `none`, `links`, `simpler` |
 | `other_counts/` | The 2,474 links of the main test with other turn counts | `none`, `links`, `plain`, `again`, `v3`, `turnlinks` |
 
 `none` is the fit without links and `links` the one with my links. `plain` has the same links with counts from a plain unsigned density integral, `v3` with counts from the team's winding surface model v3 (checkpoint `f4a8747c`), and `turnlinks` with counts from the public TurnLinks tool. On the 49 links where TurnLinks gives no answer it has my count. `again` is the fit `links_101` run once more on another machine: 1,028 instead of 1,034 pairs right, so differences of about half a point mean nothing. The number behind the name is the random seed.
@@ -42,6 +43,7 @@ Every finished comparison is listed.
 | With the team's automatic fibre traces | 80.5 %, 79.7 % | 83.0 %, 82.6 % | +2.7 (−0.1 to +5.0), no gain shown |
 | `shell_min_confidence` 0 | 74.6 %, 75.0 % | 83.2 %, 84.3 % | +9.0 (+5.4 to +13.4) |
 | Second section, 1,188 pairs in 35 groups | 81.1 %, 79.0 % | 81.7 %, 81.3 % | +1.5 (−2.2 to +4.7), no gain shown |
+| My counts at places chosen in a simpler way | 75.3 %, 76.0 % | 83.0 %, 82.0 % | +6.9 (+2.7 to +12.2) |
 | Same links, counts from the team's model v3 | 75.3 %, 76.0 % | 82.5 %, 83.4 % | +7.3 (+4.1 to +11.7) |
 | Same links, counts from TurnLinks (seed 101) | 75.3 % | 82.5 % | +7.2 (+3.7 to +11.2) |
 | Same links, plain density counts (seed 101) | 75.3 % | 77.8 % | +2.5 (−3.2 to +9.4), no gain shown |
@@ -195,6 +197,19 @@ These fits use the 2,474 places that PatchTies chose, with counts from other too
 
 My count needs no GPU and no new model run, but it reads the winding rays that the team's model made. Pair by pair it is the weakest of the three: 6,739 of 7,450 hand-marked pairs right, against 6,962 for v3 and 6,847 for TurnLinks.
 
+## A simpler choice of places
+
+PatchTies keeps a pair of patches only if two places agree on the count, and drops links that contradict stronger ones. Is that worth it? I took the 2,474 single places with the best scores instead, without either check, and ran the main test with them ([rule](simpler_choice/RULE.txt), written before).
+
+| Marked pairs right, of 1,244 | No links | My links | Simpler choice |
+|---|---:|---:|---:|
+| Seed 101 | 937 | 1,034 | 1,033 |
+| Seed 211 | 945 | 1,038 | 1,020 |
+
+My links minus the simpler choice: +0.8 points (−1.2 to +3.0). So the simpler choice did as well within the error, and the two checks have not shown a gain in a fit. For held-out patches (+1.5, −2.7 to +4.3) and points of the hand-made traces (+0.2, −3.0 to +3.0) there is no difference either.
+
+Outside the fits the checks do show something. Single links are right for every marked pair in both sets (268 pairs with my links, 177 with the simpler ones, marks that trained the score left out). But where two patches hang together through several links, the count is right for 734 of 766 pairs with my links (95.8 %) and for 550 of 687 with the simpler ones (80.1 %). `python links/check_links.py results/simpler_choice/links.csv` gives the second set of numbers.
+
 ## In the unit of other projects
 
 OneSheet and sheetvote score the mean share of satisfied points on arcs, fibres and winding marks. `satisfied_points.csv` holds what that needs.
@@ -248,6 +263,6 @@ The first section was also fitted with three other choices of 2,474 links, again
 | Plain counts, the first places of the list | 564 | 563 | 563 |
 | Plain counts, places chosen with the vote | 559 | 576 | 566 |
 
-My links minus the best single places: −0.8 points (−2.1 to +0.6), −1.5 (−4.0 to +0.4) and −0.6 (−2.9 to +1.6). So the short fits show no gain from the vote. Four other kinds of counts on my own links differ from mine by at most 0.24 points.
+My links minus the best single places: −0.8 points (−2.1 to +0.6), −1.5 (−4.0 to +0.4) and −0.6 (−2.9 to +1.6). So the short fits show no gain from the vote. The [full fits](#a-simpler-choice-of-places) show none either. Four other kinds of counts on my own links differ from mine by at most 0.24 points.
 
 Derived from PHerc. Paris 4 data of the Vesuvius Challenge: CC BY-NC 4.0.

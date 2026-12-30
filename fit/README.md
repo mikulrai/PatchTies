@@ -74,7 +74,7 @@ The checks were made on 30 December 2026 with a fresh copy of this folder and of
 - **Second section**: from newly made inputs and overlaps, two steps on a processor (seed 101, with and without links) give the losses of my harness in every printed digit (1929.4622802734375 and 2058.6064453125 with links, 2115.524658203125 and 1783.658935546875 without). The program finds the same 1,609 training patches, 422 held-out patches and 2,053 links.
 - **Weight 600**: with `--spacing-weight 600`, two steps on a processor (seed 101, with links) give the losses of my harness in every printed digit (3142.5654296875 and 3534.578857421875).
 - **Scores**: `score.py` gives the numbers in `results/` again from the tables of the published fits (`tests/test_fit.py`).
-- **Full fit of 30,000 steps with this program** (seed 101, with links): not finished when this was written. The published fit got 1,034 of 1,244 marked pairs right. My harness, run again on another card, got 1,028.
+- **Full fit of 30,000 steps with this program** (seed 101, with links): 1,039 of 1,244 marked pairs right. The published fit got 1,034, and my harness, run again on another card, 1,028. I had written down before that a difference of up to one point (12 pairs) counts as repeated.
 
 ## Licence
 

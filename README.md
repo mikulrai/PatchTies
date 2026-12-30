@@ -100,9 +100,9 @@ More pictures: [four places drawn by lot](results/README.md#four-places-drawn-by
 
 ## What is weak or unfinished
 
-- My rule for choosing places, two that agree, has shown [no gain over a simpler one](results/README.md#short-fits).
+- My rule for choosing places, two that agree, has shown [no gain over a simpler one](results/README.md#a-simpler-choice-of-places), also not in full fits.
 - In the fits, counts from the team's model v3 and from [TurnLinks](https://github.com/marttibot/turnlinks) at the same places do about as well as mine. On single hand-marked pairs both are better: 6,962 and 6,847 of 7,450 right, against 6,739.
-- Running or waiting on 31 December: fits with the simpler choice of places, a repeat of the main fit with the published program, and fits in three windows of 1,000 slices. The results will be added here.
+- Running on 31 December: fits in three windows of 1,000 slices. The results will be added here.
 - On 29 December villa got [a new way to unroll this scroll](https://github.com/ScrollPrize/villa/blob/main/vesuvius/docs/wgraph-unwrap-pipeline.md), from fibre traces and a graph of windings. I have not compared the links with it or tried them in it.
 - At weights 50 and 150 I counted pairs and jumps, but did not compare the surface with the scan.
 - One scroll, two sections, two seeds. No fit has used the whole-scroll file. [More limits](docs/LIMITS.md)
