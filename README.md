@@ -55,7 +55,7 @@ vc_object_ingest --db copy.vcobj --author NAME --volume-uuid VOLUME --scale-fact
 
 `VOLUME` and the scale factor must be the ones your patches were imported with. The factor is 1 if you followed villa's README.
 
-**The patches in the store must have their names**, because villa finds the two patches of a link by name. villa's README imports them with a loop over `dataset/verified_patches/*/`, and the slash at the end leaves every name empty. Then only 1,117 of the 2,468 links join the two patches they name. Import the whole folder at once (`--surface dataset/verified_patches`), and all 2,468 do. [How to check your store](links/README.md#patch-names)
+**The patches in the store must have their names**, because villa finds the two patches of a link by name. villa's README imports them with a loop over `dataset/verified_patches/*/`, and the slash at the end leaves every name empty. Then only 1,117 of the 2,468 links join the two patches they name. Import the whole folder at once (`--surface dataset/verified_patches`), and all 2,468 do. [How to check your store](links/README.md#patch-names). I have sent villa [a fix for this](https://github.com/ScrollPrize/villa/pull/3233).
 
 Then run `fit_spiral.py` on the copy, with `z_begin` 8500 and `z_end` 9000 in `FIT_SPIRAL_CONFIG_OVERRIDES`.
 
