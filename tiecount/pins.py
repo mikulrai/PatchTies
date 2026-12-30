@@ -1,0 +1,11 @@
+"""Immutable references for PHercParis4 release 20261019084150."""
+
+RANGES_SHA256 = "f9db5d616bfb70762ab795a4d5e52a35f19bf265d2c5c9ad8557cef6e162d754"
+RELEASE_SHA256 = "f1b4ab820cfa096d512d51e2976b0cc0370ba14e7d840a32d4b17c8b39c2d4ae"
+PARAMETERS = {
+    "dense_rankers.json": "7202de3f7badef075f119642292fd4d8c9e40a3c472f298c54350fc68fb3fe08",
+    "models.json": "550ab5fd26954f88b6ffef8f09c4e73338dceb8cce4d06f404ccee89ea20f7a1",
+    "ranker.json": "eb80d75a36db60a183f9819a386a22c8717f0aaef9434701188dac684e9d6850",
+}
+CHECKPOINT = "f4a8747c12cf499ead3cb25ece58ee812b20f88eb102768046b8b601c720e0d9"
+WSM_ADAPTER = "f61191ff357e29a05061"

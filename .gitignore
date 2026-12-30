@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+/cache/
+/sample/
+/my_links/
+/verified_patches/
+/demo/
+/inputs/
+/runs/
+/villa/

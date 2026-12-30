@@ -1,0 +1,91 @@
+{
+  "fixture": "Artificial planar surfaces and simulated review scores. No Paris 4 data.",
+  "positive": {
+    "status": "verified_for_manual_review",
+    "source": "521da2e0150349d3cbff46c549b5cec9ed479a37",
+    "scale_factor": 1.0,
+    "fit": {
+      "fit_volume_uuid": "20260411134726-spiral-dataset-20261019084150",
+      "fit_volume_level": 0,
+      "z_begin": 8500,
+      "z_end": 9000,
+      "patch_loss_z_margin": 0,
+      "patch_erode_patches": 1,
+      "object_store_author": "named-review",
+      "object_store_refresh_links": false,
+      "input_use_verified_patches": true,
+      "input_use_pcl_relative": true,
+      "input_use_outer_shell": false,
+      "input_use_fibers": false,
+      "input_use_tracks": false,
+      "input_use_patch_overlaps": false
+    },
+    "named_sha256": "7e9cdbfb4808852d81cfcc176dfeadd44fd989c469a4417a7d38c643bfba4c06",
+    "surfaces": 3,
+    "pairs": 3,
+    "cross_patch": 3,
+    "strips": 0,
+    "verified_endpoints": 6,
+    "readback_policy": "nearest_named_pair",
+    "max_grid_error": 0.0,
+    "max_projection_distance": 0.0,
+    "graph": {
+      "scope": "Chosen rows and continuity within retained native patches. No external overlaps or labels.",
+      "equations": 3,
+      "components": 1,
+      "independent_cycles": 1,
+      "axis_shifts_xy": [
+        [
+          0,
+          0
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          -16,
+          0
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          -16
+        ]
+      ],
+      "min_radius": 2223.1117830644503,
+      "max_quad_edge_turns": 6.401115931667367e-05,
+      "max_link_angle_turns": 0.002496457345715977,
+      "checks": "All candidate equations and sampled grid adjacencies close for all five axis positions."
+    }
+  },
+  "negative": [
+    {
+      "case": "contradictory three-patch cycle",
+      "observed": "Conflicting winding cycle involving candidate row 0"
+    },
+    {
+      "case": "missing name binding",
+      "observed": "Collection title mismatch"
+    },
+    {
+      "case": "reversed winding annotation",
+      "observed": "Signed winding mismatch"
+    },
+    {
+      "case": "coordinate drift",
+      "observed": "Point coordinates changed at row 0"
+    },
+    {
+      "case": "two points on the same patch",
+      "observed": "Each row must reach two different patches"
+    },
+    {
+      "case": "vertex in the eroded rim",
+      "observed": "One or more candidates did not reach a cross-patch view"
+    }
+  ]
+}

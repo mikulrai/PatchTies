@@ -1,0 +1,27 @@
+{
+    "scale": [
+        0.05,
+        0.05
+    ],
+    "bbox": [
+        [
+            3129.69287109375,
+            2360.19677734375,
+            8500.0009765625
+        ],
+        [
+            6111.9287109375,
+            4715.91552734375,
+            8999.9501953125
+        ]
+    ],
+    "area_vx2": 2822800,
+    "area_cm2": 2.60149248,
+    "format": "tifxyz",
+    "type": "seg",
+    "uuid": "e22e842d-d262-476b-9ce5-0fabff05860e",
+    "source": "fit_spiral windings",
+    "grid_orientation": {
+        "z_direction_is_top_to_bottom": null
+    }
+}

@@ -1,0 +1,378 @@
+{
+  "block": 256,
+  "cell": 128,
+  "group": 8,
+  "prefix": "PHercParis4/representations/spiral/20260411134726-spiral-dataset-20261019084150/",
+  "ray_manifest_sha256": "53d919a7a536fb48be937b46f60dda3815822d391874884aba3b557c9a9426e6",
+  "ray_radius": 242.62057495117188,
+  "resources": {
+    "axis": {
+      "etag": "2a6194b182adf1be9850c228af5d125c",
+      "key": "umbilicus.json",
+      "sha256": "c5f30b0d135c1d333f8170e592079a3d5a636e0071c0dcce560eecebb0ee2602",
+      "size": 12387
+    },
+    "bricks": {
+      "etag": "8533899ff0b5d27c789525d4989408b3-609",
+      "key": "lasagna_inputs/las_008_grad_mag.ome.zarr.respool_g4/channel_0.u8",
+      "sha256": "802421a3be2e7f2a52d3d45e65c58c58bcd6ba6605c183344dd71ab050a49e0a",
+      "size": 5105582080
+    },
+    "density_index": {
+      "etag": "86ccf145420f6393c4b8477f0777bf68",
+      "key": "lasagna_inputs/las_008_grad_mag.ome.zarr.respool_g4/table.npy",
+      "sha256": "90edae136224642c7aeee02939dc05911e4c4a97fdfcb7390de539feac180848",
+      "size": 2441344
+    },
+    "normal0": {
+      "etag": "1aedc525cd6f3d59b9bf2fe1ec5c710e-609",
+      "key": "lasagna_inputs/las_008_nx.ome.zarr.respool_g4_pair/channel_0.u8",
+      "sha256": "e8bba497dfb80345e865742130988534299ec51ea5575a2f2825c2b6beb43ae9",
+      "size": 5107548160
+    },
+    "normal1": {
+      "etag": "5fbcac81a9720b7a18b8280037d41c8f-609",
+      "key": "lasagna_inputs/las_008_nx.ome.zarr.respool_g4_pair/channel_1.u8",
+      "sha256": "8a19f03aa203688431dd01734f42981fa470274d1e4574117f3e0dac78d13838",
+      "size": 5107548160
+    },
+    "normal_index": {
+      "etag": "71b34be4cfe078776366b289a5214af2",
+      "key": "lasagna_inputs/las_008_nx.ome.zarr.respool_g4_pair/table.npy",
+      "sha256": "64465ea44666a0d55211ff131821c7c1612fdf0ded88d13e43ae7d5a285a75a6",
+      "size": 2441344
+    }
+  },
+  "schema": 1,
+  "shards": [
+    [
+      {
+        "columns": 3,
+        "dtype": "<f4",
+        "etag": "7f577a883b677732e7cbbf00c48453df",
+        "header": 128,
+        "key": "winding_inference/shard_0/ray_origin_zyx.npy",
+        "sha256": "169f19c44ded90b390385cb7a7f59a73bc06e1009b71d10ef6be5ba21dfddc52",
+        "size": 2660816
+      },
+      {
+        "columns": 3,
+        "dtype": "<f4",
+        "etag": "745fe0e4fff1a3b2c1ab5f4fb8d9d7ac",
+        "header": 128,
+        "key": "winding_inference/shard_0/ray_step_zyx.npy",
+        "sha256": "444769f6b4b86b65872bf4ec79e3bfd0850dba53a9d91286e99c7906ac2571cb",
+        "size": 2660816
+      },
+      {
+        "columns": 1,
+        "dtype": "<f4",
+        "etag": "6759101641962d10c820761a41acbb08-2",
+        "header": 128,
+        "key": "winding_inference/shard_0/crossing_t.npy",
+        "sha256": "2d333c9dd0e067035a1e1103640e18014f9f6721c763f00b50334feb8df20117",
+        "size": 15601892
+      },
+      {
+        "columns": 1,
+        "dtype": "<i2",
+        "etag": "f0317568474d4e6c24b3ca2e8b7e2431",
+        "header": 128,
+        "key": "winding_inference/shard_0/crossing_level.npy",
+        "sha256": "6f530aa802165b7ebfc60ac67c0c81cf261b20db2bbe12db8f0655203c149acc",
+        "size": 7801010
+      },
+      {
+        "columns": 1,
+        "dtype": "<i8",
+        "etag": "ecbb1d6dfbbd9b7bc852956bdaaf9f63",
+        "header": 128,
+        "key": "winding_inference/shard_0/crossing_offsets.npy",
+        "sha256": "7a751830a8415fda74a35464aa1055b388218bde04c36f6aa8ef2d7994328b5b",
+        "size": 1773928
+      }
+    ],
+    [
+      {
+        "columns": 3,
+        "dtype": "<f4",
+        "etag": "e82e819014b14232bd2fc1e0528203cc",
+        "header": 128,
+        "key": "winding_inference/shard_1/ray_origin_zyx.npy",
+        "sha256": "4c33915bad4c68d209fb7440ab8b6ee590d66c56c02f2f21c02778d32df0b248",
+        "size": 2614076
+      },
+      {
+        "columns": 3,
+        "dtype": "<f4",
+        "etag": "2562352c07daede14d85b08d79756e5a",
+        "header": 128,
+        "key": "winding_inference/shard_1/ray_step_zyx.npy",
+        "sha256": "e92057b56928320b0d35479ccd458a972aae7f21b1685cde2366eff005dad26d",
+        "size": 2614076
+      },
+      {
+        "columns": 1,
+        "dtype": "<f4",
+        "etag": "a9ad7d0fda14c7536bddf2bd1c47a3c5-3",
+        "header": 128,
+        "key": "winding_inference/shard_1/crossing_t.npy",
+        "sha256": "3067b216e427393a586a9e9a17f874a62b94eb793a05eaed99aa4cb7e76fc2e1",
+        "size": 18492736
+      },
+      {
+        "columns": 1,
+        "dtype": "<i2",
+        "etag": "9bc1258b006fdfa883723ca2d9669fb2-2",
+        "header": 128,
+        "key": "winding_inference/shard_1/crossing_level.npy",
+        "sha256": "4158afea4e8ce84485469ab5a029a04a2b5fd44e350577f742cb6e3cff8927d6",
+        "size": 9246432
+      },
+      {
+        "columns": 1,
+        "dtype": "<i8",
+        "etag": "21449ff9fcdf982a9333e8f89bba1352",
+        "header": 128,
+        "key": "winding_inference/shard_1/crossing_offsets.npy",
+        "sha256": "1d3646a87505fe25dbee9c724ffa7542753ad25da6901cb594e6b5dfabc3bd7d",
+        "size": 1742768
+      }
+    ],
+    [
+      {
+        "columns": 3,
+        "dtype": "<f4",
+        "etag": "f74ef3ba87485832d8c5a05a6f274404",
+        "header": 128,
+        "key": "winding_inference/shard_2/ray_origin_zyx.npy",
+        "sha256": "3456443e1b65f57ded642405a13ececb968d706b3a585f1d8b5b48f2e18999db",
+        "size": 2542616
+      },
+      {
+        "columns": 3,
+        "dtype": "<f4",
+        "etag": "5a16c92383336f8f2410e11bc06bf4ad",
+        "header": 128,
+        "key": "winding_inference/shard_2/ray_step_zyx.npy",
+        "sha256": "50d10c1ec3ff56a6d916cb8b170de4b6a6994362867796c1486a083130e10734",
+        "size": 2542616
+      },
+      {
+        "columns": 1,
+        "dtype": "<f4",
+        "etag": "3620dfcf8cbef5e8c141129a965b9387-3",
+        "header": 128,
+        "key": "winding_inference/shard_2/crossing_t.npy",
+        "sha256": "22dfa8115a30cb25adcbcbadae375e261d0d27ee3b5f765d6d981b4c9fdcb374",
+        "size": 18779380
+      },
+      {
+        "columns": 1,
+        "dtype": "<i2",
+        "etag": "cb817cfbaaabb5353ff9d05d9b5f1f05-2",
+        "header": 128,
+        "key": "winding_inference/shard_2/crossing_level.npy",
+        "sha256": "153df48548288257f141a445025ef8730f70507efaf4d1e75c9036d98d46a1c8",
+        "size": 9389754
+      },
+      {
+        "columns": 1,
+        "dtype": "<i8",
+        "etag": "3ab5bb33778b60420a02d7a3d0b4244b",
+        "header": 128,
+        "key": "winding_inference/shard_2/crossing_offsets.npy",
+        "sha256": "290becfcd1b7090bd83da994819e15a023b5d0c7823070e65c95dfd4f97603fb",
+        "size": 1695128
+      }
+    ],
+    [
+      {
+        "columns": 3,
+        "dtype": "<f4",
+        "etag": "939516e62ab30a80ee426e112ec486dc",
+        "header": 128,
+        "key": "winding_inference/shard_3/ray_origin_zyx.npy",
+        "sha256": "7f9249e8efa1865089d93adde0abf6c683f670055a9c7701cbcfbdb5944bb563",
+        "size": 2248316
+      },
+      {
+        "columns": 3,
+        "dtype": "<f4",
+        "etag": "f8b525a25d82b12958e38c798d749372",
+        "header": 128,
+        "key": "winding_inference/shard_3/ray_step_zyx.npy",
+        "sha256": "1161f6bf6ace4b6a4f7ed02da443d9105d249120637efe54994f865d904fcc8b",
+        "size": 2248316
+      },
+      {
+        "columns": 1,
+        "dtype": "<f4",
+        "etag": "0a0b06af2bfee1fd9d47d14372ce202a-2",
+        "header": 128,
+        "key": "winding_inference/shard_3/crossing_t.npy",
+        "sha256": "4c25622c407d0f9ba30d5c46d2e26d9d7813d25a06508b2c6ca0507066cae54a",
+        "size": 15684336
+      },
+      {
+        "columns": 1,
+        "dtype": "<i2",
+        "etag": "24ac8c3e5f519e68fa6ee8e3ce6a67e2",
+        "header": 128,
+        "key": "winding_inference/shard_3/crossing_level.npy",
+        "sha256": "637f14691c48a1df6afad688dde70f4d6b0e8243823c15f12fc9ea98f22cb95b",
+        "size": 7842232
+      },
+      {
+        "columns": 1,
+        "dtype": "<i8",
+        "etag": "4d9ff3f4cb1dd4dc2e7e5869a82b9365",
+        "header": 128,
+        "key": "winding_inference/shard_3/crossing_offsets.npy",
+        "sha256": "350b6662bbf7eb7d12d223059904003c3a1b42479175058b8466369fbb5920e8",
+        "size": 1498928
+      }
+    ],
+    [
+      {
+        "columns": 3,
+        "dtype": "<f4",
+        "etag": "6e2cb55c54f135c3486538ddb055d820",
+        "header": 128,
+        "key": "winding_inference/shard_4/ray_origin_zyx.npy",
+        "sha256": "e2555c6793bf4c1e9af62c2e3b2dba175ebcc4cc6086692b0e05f973b3776179",
+        "size": 1978988
+      },
+      {
+        "columns": 3,
+        "dtype": "<f4",
+        "etag": "5fa90b9bab8ce96570d9cca52cdd9313",
+        "header": 128,
+        "key": "winding_inference/shard_4/ray_step_zyx.npy",
+        "sha256": "dc17f3c5b1febf2aed973c66f9d129ffd54776c734a2e3754aa5f5bbe0aecb32",
+        "size": 1978988
+      },
+      {
+        "columns": 1,
+        "dtype": "<f4",
+        "etag": "cf4d4acc8b89d4e332dbf631787eea44-2",
+        "header": 128,
+        "key": "winding_inference/shard_4/crossing_t.npy",
+        "sha256": "f683f8febc741f5c5c3d472af67f3ab780a81a4d2e2294a860fdb408c802f57a",
+        "size": 12779704
+      },
+      {
+        "columns": 1,
+        "dtype": "<i2",
+        "etag": "09e63bb8fb002705e37a80e5b95b7475",
+        "header": 128,
+        "key": "winding_inference/shard_4/crossing_level.npy",
+        "sha256": "8166d312e9db0202618748df98793b5e8fe1017433b5f3190614ac5baa0cf5eb",
+        "size": 6389916
+      },
+      {
+        "columns": 1,
+        "dtype": "<i8",
+        "etag": "0b3859dee709cb042efa4b3fea009895",
+        "header": 128,
+        "key": "winding_inference/shard_4/crossing_offsets.npy",
+        "sha256": "25c41b9319d37b5f3752c2c88376d932a0c7df24c3543b056d4af1d303275f94",
+        "size": 1319376
+      }
+    ],
+    [
+      {
+        "columns": 3,
+        "dtype": "<f4",
+        "etag": "b3f1eb59a01957e6c36bd254b4c0cc0f",
+        "header": 128,
+        "key": "winding_inference/shard_5/ray_origin_zyx.npy",
+        "sha256": "231867161b92599994a92255753d55cad9f0c3c5ba1944b097e37506a0460c93",
+        "size": 1574132
+      },
+      {
+        "columns": 3,
+        "dtype": "<f4",
+        "etag": "3b6d0184e358aa8b219e2bc86b54ee87",
+        "header": 128,
+        "key": "winding_inference/shard_5/ray_step_zyx.npy",
+        "sha256": "51738cdce789b4f93a2feff877a70cd3c7a2a46cbb5a74478a7485045059dd70",
+        "size": 1574132
+      },
+      {
+        "columns": 1,
+        "dtype": "<f4",
+        "etag": "d54cafbbce8a42d564da864349a7b9da-2",
+        "header": 128,
+        "key": "winding_inference/shard_5/crossing_t.npy",
+        "sha256": "9bd8234034a7e6939a07fcdc039b825abed28f4372076d7c3777df7003b18290",
+        "size": 8872564
+      },
+      {
+        "columns": 1,
+        "dtype": "<i2",
+        "etag": "155e05793325c7c3cd24df0e6fc1e544",
+        "header": 128,
+        "key": "winding_inference/shard_5/crossing_level.npy",
+        "sha256": "64a5bb27e5c6b4e12515604f8988d9515bdbf61c1dba39f82a4e8041ff8a108e",
+        "size": 4436346
+      },
+      {
+        "columns": 1,
+        "dtype": "<i8",
+        "etag": "9ecfa6ead941630dbb488ee0f00c7202",
+        "header": 128,
+        "key": "winding_inference/shard_5/crossing_offsets.npy",
+        "sha256": "7e711fc1808a4d29375a6f3ddc3a8466af7679f382d48f291b28c8d57006989b",
+        "size": 1049472
+      }
+    ],
+    [
+      {
+        "columns": 3,
+        "dtype": "<f4",
+        "etag": "4868f821a04ac3fbea7b4402f7bf9cec",
+        "header": 128,
+        "key": "winding_inference/shard_6/ray_origin_zyx.npy",
+        "sha256": "87efd2f1618623916c708f2d890613c9b9758644ce4726a34c098c6fe812581b",
+        "size": 152564
+      },
+      {
+        "columns": 3,
+        "dtype": "<f4",
+        "etag": "a43e933e5d983ec8e682815e42e98cc1",
+        "header": 128,
+        "key": "winding_inference/shard_6/ray_step_zyx.npy",
+        "sha256": "b4332e8e52e2cbb6fc86564dbef007eb5008ce5976ca69d30080e7516a38fe57",
+        "size": 152564
+      },
+      {
+        "columns": 1,
+        "dtype": "<f4",
+        "etag": "f6ec51b0f6196dddc7a59d213f65119b",
+        "header": 128,
+        "key": "winding_inference/shard_6/crossing_t.npy",
+        "sha256": "4bd16a912969e2ac28a3236c1b52ed9230a20de75c2e7f8e6832d76aa1e8cbea",
+        "size": 616220
+      },
+      {
+        "columns": 1,
+        "dtype": "<i2",
+        "etag": "5070814c33d7348773d2156c69fba06f",
+        "header": 128,
+        "key": "winding_inference/shard_6/crossing_level.npy",
+        "sha256": "c0b5432c7954af3c7120853eda31463f6a652cda53fb3b07c1c5edfcbcf1ef16",
+        "size": 308174
+      },
+      {
+        "columns": 1,
+        "dtype": "<i8",
+        "etag": "e9b30718726faa3451058b0bba1f421e",
+        "header": 128,
+        "key": "winding_inference/shard_6/crossing_offsets.npy",
+        "sha256": "4e64f3941decb046e5c3ee597864974970acf6f6e2f4a1f1fa2d0a6607f37697",
+        "size": 101760
+      }
+    ]
+  ]
+}

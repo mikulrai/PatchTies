@@ -1,0 +1,7 @@
+numpy>=2.0,<3
+scipy>=1.13,<2
+tifffile>=2024.2
+# The verified patches are LZW-compressed TIFF files.
+imagecodecs>=2024.6.1
+# Only for the picture of examples/demo.py.
+pillow>=10.1

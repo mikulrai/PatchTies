@@ -1,0 +1,9 @@
+Hand check of the links. Rule written before any picture was made or any answer given (time below: the workstation's clock).
+A person sees 85 pictures in shuffled order: 60 links drawn by lot from the 2,468 released links, 15 pairs marked by the Vesuvius Challenge team (one per marked group, drawn by lot, 1 to 6 turns, at most 90 voxels apart) and 10 pairs the team marked as lying on one and the same turn (at most 90 voxels apart).
+Each picture is a cut through the scan that holds both points. The person writes how many turns lie between A and B (0 to 6) or "cannot tell". Our count, the kind of pair and the team's mark are not shown.
+Reported whatever comes out: share of the 60 links where the person's count equals ours, among those with an answer, with the number of "cannot tell" beside it (95 % Wilson interval); and the same for the 25 team marks, which shows how well this way of looking works. The links file is not changed after the check.
+Seed of the lot: 20261231.
+
+Added before any answer was given (30 Dec 2026, 21:33 on the Mac's clock): the person asked how to read a cut and showed picture 1. It was explained to them as a worked example, from the picture alone and without opening the key. Picture 1 is therefore left out of every share. The general advice given: a small hole that closes above and below lies inside one sheet; a dark gap that runs on along the sheets separates two sheets; "cannot tell" is a fair answer.
+
+Added 21:39 on the Mac's clock, still before any answer was given: the person said they would read picture 1 as 2. They were told how to count (same sheet 0, next sheet 1, one whole sheet between 2), that the scroll has about 130 turns here, and to trust their own eyes. No other picture was discussed.

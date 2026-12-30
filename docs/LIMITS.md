@@ -1,0 +1,29 @@
+# Limits
+
+**The tests**
+
+- One scroll, two sections of 500 slices, two seeds. At villa's default setting the gain is shown in one of the two. Seven of the 24 groups of the first section hold 85 % of its marked pairs.
+- With `loss_weight_dense_spacing` at 600 the links show no gain on the marked pairs. That was tested in the first section only.
+- This is not a blind test. The fits never saw the marked pairs, and the pairs did not choose any link of the fits. But I had looked at them while designing the method, those of the second section too, and the team's fields may have been made with knowledge of the same places.
+- The score that ranks the links was trained on marked pairs at z 10,000 to 11,000 and on two published surfaces. Marked groups that touch that range are left out of the tests.
+- Held-out patches and fibre traces show no proven gain. 97 of the 165 traces lie on patches that the fits were given.
+- The fits had no human winding points, no fibre traces and no tracks as input. I do not know yet what the links add to a fit that has them. villa reads marks and fibres by default, so "default" on these pages means villa's default numbers, not its default inputs.
+- No fit has used the whole-scroll set. Full fits from a file imported into a villa store are not finished.
+
+**The links**
+
+- No person set a link, and some are wrong. I checked 60 of the 2,468 links of one file by eye, without training in reading the scans ([result](../links/README.md#checked-by-eye)).
+- They work only on PHerc. Paris 4, on the patch files of one release.
+- They correct the count between sheets, not every switch within one. At the default setting the jumps along the fibre traces did not become fewer, and all fitted surfaces still step across sheets.
+- One wrong link shifts everything behind it, so long chains of links are less reliable than single ones ([numbers](../links/README.md#how-right-they-are)).
+- Pair by pair my count alone is weaker than the team's model v3 and than TurnLinks ([numbers](../results/README.md#other-turn-counts)).
+- Six of the 2,474 links of the fits contradict overlaps between patches. The released file for this window leaves them out (2,468 links). The fits had all 2,474.
+
+**The program for the fits**
+
+- It calls villa's own fitting step, ties each link straight to its two vertices, and sets the random draws anew before every step, so that fits with the same seed see the same samples. [fit/README.md](../fit/README.md) lists every difference from villa's script.
+
+**What was repeated**
+
+- The two commands on the front page give the 3,939 links in `links/whole_scroll/windows/z08500-09000_links.json.gz`. With `--hold-out 0 5` added to `make` they give the 2,474 links of the fits, with the same patches, vertices, turns and scores. Both were run from an empty folder, downloads included.
+- In a store with [named patches](../links/README.md#patch-names), villa at commit `521da2e` attached all 4,936 points of the released window to the right patch and vertex.

@@ -1,0 +1,17 @@
+{
+  "axis": "c5f30b0d135c1d333f8170e592079a3d5a636e0071c0dcce560eecebb0ee2602",
+  "source_sha256": {
+    "spiral-fitting/config.py": "75149d1978fc263563c5fdcbffa44bf4f57f2284e22e0dfb693e244b3932a99c",
+    "spiral-fitting/object_store_inputs.py": "c69127a22e50c7c081441d541650cba099a9eac8e9d1199605a70594ee14db1c",
+    "spiral-fitting/pcl_views.py": "14168c79df8b4e4aad047d4e8815e7ceb2532189048bfa73e34446be63f66df8",
+    "spiral-fitting/spiral_helpers.py": "01b97f54b3101b81d7063d2eb48d86af8b5d9be4b83752eb3ce0a5f4be4220d4",
+    "spiral-fitting/tifxyz.py": "7b43b348baab6f710143a2efefa2ed3b1e26760054859a286cf4cbc4d742ca03",
+    "vc_object_store/apps/vc_object_ingest.cpp": "ca4f92191d780cd1c4a47e3473606341eee1795a9821a6f3edae64c27bbfbdff",
+    "vc_object_store/src/formats/PointCollectionInput.cpp": "065c99a4a313c1bb73358184f94258caaac06f21d59bc4615fabe2731b059778",
+    "vc_object_store/src/formats/SurfaceInput.cpp": "7d9a78f1f3eca9da8723695e6f9107dfd61f09d7bcc9ea257d672b0ce13a91ca",
+    "vc_object_store/src/geometry/TypedGeometry.cpp": "00f2a58dd9b8319e11c44044e374f4475535cdc3a0e5a23bd5c628f545361fea",
+    "vc_object_store/src/linking/PointCollectionSurface.cpp": "e901e11b189c51ea87e9362c85f9cbeb791724a46e8af4e12b10ddcad81649b9"
+  },
+  "tiecount_manifest": "31affcf19d8bb156abfbc55c274e6f27f4dd7649d60d42a918c2945ac7aa517f",
+  "villa_commit": "521da2e0150349d3cbff46c549b5cec9ed479a37"
+}

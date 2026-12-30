@@ -1,0 +1,104 @@
+{
+  "collections": {
+    "1396191372": {
+      "uuid": "24e447a0-f081-5edb-ba03-c8f8db52b18c",
+      "name": "between_surfaces__Demo-outer__Demo-middle",
+      "winding_is_absolute": false,
+      "color": [
+        0.92,
+        0.58,
+        0.1
+      ],
+      "metadata": {
+        "winding_is_absolute": false
+      },
+      "autoFillConstant": 0.0,
+      "autoFillMode": 1,
+      "points": {
+        "1992382744": {
+          "p": [
+            2045.0,
+            1005.0,
+            8600.0
+          ],
+          "wind_a": 0.0
+        },
+        "1992382745": {
+          "p": [
+            2085.0,
+            1005.0,
+            8600.0
+          ],
+          "wind_a": 1.0
+        }
+      }
+    },
+    "1229414356": {
+      "uuid": "9e6265e4-4dea-5656-a945-615d4b09ac54",
+      "name": "between_surfaces__Demo-middle__Demo-inner",
+      "winding_is_absolute": false,
+      "color": [
+        0.92,
+        0.58,
+        0.1
+      ],
+      "metadata": {
+        "winding_is_absolute": false
+      },
+      "autoFillConstant": 0.0,
+      "autoFillMode": 1,
+      "points": {
+        "1658828712": {
+          "p": [
+            2005.0,
+            1005.0,
+            8600.0
+          ],
+          "wind_a": 0.0
+        },
+        "1658828713": {
+          "p": [
+            2045.0,
+            1005.0,
+            8600.0
+          ],
+          "wind_a": 2.0
+        }
+      }
+    },
+    "1318912859": {
+      "uuid": "136211a2-27d7-5a52-9de6-35a141b06fdb",
+      "name": "between_surfaces__Demo-inner__Demo-outer",
+      "winding_is_absolute": false,
+      "color": [
+        0.92,
+        0.58,
+        0.1
+      ],
+      "metadata": {
+        "winding_is_absolute": false
+      },
+      "autoFillConstant": 0.0,
+      "autoFillMode": 1,
+      "points": {
+        "1837825718": {
+          "p": [
+            2005.0,
+            1005.0,
+            8600.0
+          ],
+          "wind_a": 0.0
+        },
+        "1837825719": {
+          "p": [
+            2085.0,
+            1005.0,
+            8600.0
+          ],
+          "wind_a": 3.0
+        }
+      }
+    }
+  },
+  "vc_pointcollections_json_version": "1"
+}

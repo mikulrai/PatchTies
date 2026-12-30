@@ -1,0 +1,7 @@
+patch_a,i_a,j_a,patch_b,i_b,j_b
+Demo-outer.tifxyz,5,5,Demo-middle.tifxyz,5,5
+Demo-middle.tifxyz,5,5,Demo-inner.tifxyz,5,5
+Demo-inner.tifxyz,5,5,Demo-outer.tifxyz,5,5
+Demo-inner.tifxyz,4,5,Demo-middle.tifxyz,4,5
+Demo-inner.tifxyz,6,5,Demo-outer.tifxyz,6,5
+Demo-inner.tifxyz,5,6,Demo-middle.tifxyz,5,6
