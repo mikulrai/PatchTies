@@ -59,7 +59,7 @@ vc_object_ingest --db copy.vcobj --author NAME --volume-uuid VOLUME --scale-fact
 
 Then run `fit_spiral.py` on the copy, with `z_begin` 8500 and `z_end` 9000 in `FIT_SPIRAL_CONFIG_OVERRIDES`.
 
-This file holds 2,468 links and leaves out one fifth of the patches, as in my fits. My fits [read the links directly](fit/README.md). Full fits from an imported file, with villa's own `fit_spiral.py`, are waiting for the graphics card. For all patches or other heights see [which file to import](links/README.md).
+This file holds 2,468 links and leaves out one fifth of the patches, as in my fits. My fits [read the links directly](fit/README.md). I also ran the steps above in full, with villa's own unchanged `fit_spiral.py` and one seed: 946 of the 1,244 marked pairs came out right without links and 1,035 with the imported file. My fits with that seed had 937 and 1,034 ([more](results/README.md#from-an-imported-file)). For all patches or other heights see [which file to import](links/README.md).
 
 How right are they? In this file a link joins the patches of 268 hand-marked pairs, and its count is right for all of them. In the file for the whole scroll it is right for 97.9 % of 2,371 pairs.
 
@@ -90,7 +90,7 @@ More pictures: [four places drawn by lot](results/README.md#four-places-drawn-by
 
 - My rule for choosing places, two that agree, has shown [no gain over a simpler one](results/README.md#short-fits).
 - In the fits, counts from the team's model v3 and from [TurnLinks](https://github.com/marttibot/turnlinks) at the same places do about as well as mine. On single hand-marked pairs both are better: 6,962 and 6,847 of 7,450 right, against 6,739.
-- Running or waiting on 30 December: fits from an imported file, fits with the weight at 50 and 150, fits with the simpler choice of places, and fits in three windows of 1,000 slices. The results will be added here.
+- Running or waiting on 30 December: fits with the weight at 50 and 150, fits with the simpler choice of places, and fits in three windows of 1,000 slices. The results will be added here.
 - One scroll, two sections, two seeds. No fit has used the whole-scroll file. [More limits](docs/LIMITS.md)
 
 [Other tools for this job](docs/OTHER_TOOLS.md), some with larger tests than mine.

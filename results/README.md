@@ -9,6 +9,7 @@
 | `confidence_0/` | The same with `shell_min_confidence` at 0 instead of 0.25 | `none`, `links` |
 | `without_inference/` | The main test with the team's winding inference switched off | `none`, `links` |
 | `fibre_traces_input/` | The main test with the team's automatic fibre traces as one more input | `none`, `links` |
+| `imported_file/` | The main test done as the front page says: the link file imported into a villa store, then villa's own `fit_spiral.py` | `none`, `links` (seed 101) |
 | `second_section/` | z 15,300 to 15,800, 2,053 links from `links/second_section_z15000-16000.csv` | `none`, `links` |
 | `other_counts/` | The 2,474 links of the main test with other turn counts | `none`, `links`, `plain`, `again`, `v3`, `turnlinks` |
 
@@ -32,6 +33,7 @@ Every finished comparison is listed.
 | Test | Pairs right, no links | Pairs right, links | Gain in points (95 % interval) |
 |---|---:|---:|---|
 | Main test, default settings | 75.3 %, 76.0 % | 83.1 %, 83.4 % | +7.6 (+4.2 to +12.2) |
+| Main test from an imported file, villa's own program (seed 101) | 76.0 % | 83.2 % | +7.2 (+3.7 to +12.6) |
 | `loss_weight_dense_spacing` 600 | 93.4 %, 92.5 % | 93.2 %, 93.2 % | +0.2 (−0.4 to +0.8), no gain shown |
 | Without the team's winding inference | 47.2 %, 48.2 % | 71.1 %, 71.0 % | +23.4 (+16.2 to +31.9) |
 | With the team's automatic fibre traces | 80.5 %, 79.7 % | 83.0 %, 82.6 % | +2.7 (−0.1 to +5.0), no gain shown |
@@ -57,6 +59,19 @@ For most tests I wrote down what decides before I saw the first number. The exce
 | Jumps along the hand-made fibre traces (in 5,255 steps) | 406 | 396 | 408 | 398 | none |
 
 The marked pairs lie 1 to 6 turns apart and come from 24 groups. Over the two seeds 15 groups improved, 3 got worse and 6 stayed the same. Between neighbouring turns the share of wrong counts fell from 9.3 % to 5.0 %. A surface half way between two windings reaches 60 % in the second row by chance ([surfaces](../surfaces/README.md)).
+
+## From an imported file
+
+My fits read the links directly and set the random draws anew before every step. A user does it another way: import the link file into a villa store and run `fit_spiral.py`. So I ran that too, with villa's program unchanged, 30,000 steps and seed 101.
+
+| Pairs right, of 1,244 | No links | Links |
+|---|---:|---:|
+| Imported file, villa's own `fit_spiral.py` | 946 | 1,035 |
+| My fits, same seed | 937 | 1,034 |
+
+Before these fits started I had written down that a difference of up to 20 pairs counts as the same result ([rule](imported_file/RULE.txt)). Both are inside. The gain from the imported file is +7.2 points (+3.7 to +12.6): better in 14 groups, worse in 2.
+
+This holds for a store in which the patches [have their names](../links/README.md#patch-names). A fit from a store made with the loop in villa's README, where the names are empty, is still waiting for the graphics card.
 
 ## Weight 600
 

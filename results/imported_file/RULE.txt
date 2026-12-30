@@ -1,0 +1,31 @@
+RULE for the two fits that go through villa's own import path
+Written 30 Dec 2026, 08:38 Pacific (workstation clock), before the store was built and before any fit in this folder was started or scored.
+
+WHY  The front page tells people to import links/paris4_z8500-9000.json with vc_object_ingest and to run villa's fit_spiral.py on the store. The published fits read the links directly and set the random draws anew at each step (fit/fit.py). Nobody has run the import path at full length.
+
+WHAT IS RUN  Two fits of PHerc. Paris 4, z 8,500 to 9,000, with villa's own fit_spiral.py (commit 521da2e, unchanged) on a villa object store: 30,000 steps, optimizer_random_seed 101, villa's defaults, the same 1,505 training patches as the published fits (one patch in five held out by its name). No fibre traces, no tracks, no hand marks in the store or the fit.
+  imported_none_101    the store with the patches and the outer shell only
+  imported_links_101   a copy of that store into which links/paris4_z8500-9000.json (2,468 links) was imported with the command of the front page
+villa finds the patch of each link point again by itself, and one running random stream is used. Both are part of what is tested.
+
+WHAT IS COMPARED  The hand-marked pairs counted right, of 1,244: a pair is right when the fitted turn difference, rounded to the nearest whole number, equals the marked one. Same pairs and same way of counting as fit/fit.py and fit/score.py. The marks are opened by the scorer only, after a fit has ended.
+  Published, direct reading, seed 101:   937 without links,  1,034 with links (2,474 links)
+
+WHEN THE IMPORT PATH "GIVES THE SAME RESULT AS THE DIRECT ONE"  When for each of the two arms the count lies within 20 pairs of the published one: 917 to 957 without links, and 1,014 to 1,054 with links. (The same direct fit run again on another card gave 1,028 against 1,034.) If only one arm or none lies within 20, we say that the import path does not give the same result, and state both counts.
+
+REPORTED WHATEVER THEY ARE  Both counts, the difference between them with its 95 % interval over whole annotation groups (20,000 draws, random seed 0, as fit/score.py), and how many of the 2,468 links villa took.
+
+NOT ALLOWED  Another seed, other settings or another store after a score was seen; leaving out groups or pairs; reporting only one arm. A fit that crashes is started again with the same command. A fit that is not finished in time is called not finished.
+
+KNOWN BEFORE  The published numbers above. No fit in this folder has been run or scored.
+
+CHANGES after RULE.txt, made before any full fit in this folder was started or scored. RULE.txt itself is unchanged.
+
+30 Dec 2026, 08:58 Pacific  A third arm, imported_links_named_101. villa's README imports the patches with  for p in dataset/verified_patches/*/  . Because of the slash at the end vc_object_ingest stores every patch with an EMPTY name (it takes path.stem(), GeometryInput.cpp line 31). villa ties a collection called between_surfaces__A__B to the patches A and B only if it finds those names. In the store made to the letter of that README it finds none and takes the largest patch within 2.5 voxels instead: 1,648 of the 4,936 link ends land on another patch, 332 of the 2,468 links are no pairs any more but loose strips, and only 1,117 links join the two patches they name.
+  links        the store made to the letter of villa's README (patches without names). This is the arm of RULE.txt.
+  links_named  the same commands without the slash, so that the patches have their names. villa then uses all 2,468 links, each on its two named patches.
+Both use the same published count (1,034) and the same limit of 20 pairs, and both are reported whatever they are. The arm without links does not depend on the names.
+
+30 Dec 2026, 08:58 Pacific  Settings. RULE.txt says villa's defaults. The switches for inputs that the stores do not hold are off, as in the published fits, except input_use_pcl_absolute and input_use_pcl_same_winding: with an object store villa refuses a fit in which the three switches for point collections differ. In two steps on a processor the settings of the front page alone (z range, plus seed and steps) gave bit for bit the same model.
+
+30 Dec 2026, 08:58 Pacific  The scorer reads the flow field as villa's graphics kernel does when a model was made on a graphics card. Without that, 5 of 1,244 rounded turns of a published-type model came out differently on a processor.

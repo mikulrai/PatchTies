@@ -87,6 +87,8 @@ def against_main(folder):
     """For a test on the marks of the main test: its fits without links minus the main fits without and with links."""
     if folder.resolve() == HERE:
         return
+    if not (folder / "held_out_patches.csv").exists():
+        return
     here, base = read(folder / "pairs.csv"), read(HERE / "pairs.csv")
     if not np.array_equal(here["group"], base["group"]) or np.allclose(here["none_101"].astype(float), base["none_101"].astype(float), atol=0.01):
         return
