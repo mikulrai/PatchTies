@@ -1,0 +1,16 @@
+Written before any fit below was started and before any number of it was seen (time below is the machine's clock).
+
+WHY. The public tool turncount (github.com/YKZidan/turncount, 25-30 Dec 2026) reports that one number of villa's fit, loss_weight_dense_spacing (default 12), decides how well short fits count turns: with checked patches and the published winding inference store, 72 % -> 89 % of hand-marked pairs (mean per group) when it is raised to 600, in fits of 2,000 steps on a CPU, 400 slices, shell_min_confidence 0. Its author writes that nobody has tried it in a full fit. If it holds at full length, one setting would do more than our links, and our links have to be shown on top of it.
+
+FITS. The published full fits (window z 8,500 to 9,000 of PHerc. Paris 4, 30,000 steps, same harness, 1,505 patches, overlaps, normals, shell, winding inference store), with loss_weight_dense_spacing 600 instead of 12 and nothing else changed. loss_weight_dense_spacing_density stays 12, shell_min_confidence stays at villa's default 0.25 (turncount used 0, so this is not a repeat of its setting).
+  sp600 none   no links                 seeds 101, 211
+  sp600 ours   the same 2,474 links     seeds 101, 211
+Compared with the published fits at weight 12 (none and ours, seeds 101 and 211).
+
+NUMBER THAT DECIDES. Hand-marked pairs with the right count, of 1,244 in 24 groups. Difference in points, 95 % interval from 20,000 resamplings of whole groups (numpy default_rng(0)); mean of the two seeds, groups drawn jointly. Script: score_sp600.py.
+  1. none at 600 minus none at 12: interval above zero = the setting helps in full fits too.
+  2. ours at 600 minus none at 600: interval above zero = the links help on top of it. Holds zero = "at this weight the gain of the links is not established". Below zero = the links hurt there.
+  3. ours at 12 minus none at 600: which of the two single changes does more.
+Also printed, deciding nothing: mean per group (turncount's score), held-out patch area (358 patches), fibre trace points and jumps.
+A fit with a non-finite step or fewer than 30,000 steps is reported as failed. Whatever comes out goes into the README.
+Wed 30 Dec 2026 03:21:44 AM PST

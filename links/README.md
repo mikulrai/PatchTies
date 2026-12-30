@@ -9,7 +9,7 @@ A link names one vertex on each of two verified patches and says how many turns 
 | z 8,500 to 9,000 as in my spiral fits, with one fifth of the patches held out | `paris4_z8500-9000.json` | 2,468 |
 | z 8,500 to 9,000 with all patches | `whole_scroll/windows/z08500-09000_links.json.gz` | 3,939 |
 | Another window of 500 slices, all patches | `whole_scroll/windows/zSTART-STOP_links.json.gz` | 468 to 12,174 between z 4,500 and 17,500 |
-| All heights that have links, z 4,500 to 18,500 (only 10 of them above 17,500) | `whole_scroll/paris4_all_windows.json.gz` | 122,423 |
+| All heights that have links, z 4,500 to 18,500 (only 9 of them above 17,500) | `whole_scroll/paris4_all_windows.json.gz` | 122,423 |
 
 Import **one** file into a copy of your object store. The files overlap: the same link can be in two of them, and some collection IDs are used twice for different links. Unpack `.gz` files first.
 

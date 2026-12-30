@@ -1,6 +1,6 @@
 # Run the fits yourself
 
-`fit.py` runs villa's spiral fit on one window of PHerc. Paris 4, with or without links. It is the program form of the harness that made the fits in `results/`. It repeats the main test, weight 600 and the second section. The fits in `confidence_0/` and `without_inference/` and those with other turn counts cannot be repeated from here: there is no option for `shell_min_confidence` or for switching the winding inference off, and the link tables with other counts are not included. With the same seed it gives the fit the same patches, points and rays at every step, so two fits differ only by the links.
+`fit.py` runs villa's spiral fit on one window of PHerc. Paris 4, with or without links. It is the program form of the harness that made the fits in `results/`. It repeats the main test, the tests with other weights and the second section. The fits in `confidence_0/`, `without_inference/` and `fibre_traces_input/` and those with other turn counts cannot be repeated from here: there is no option for `shell_min_confidence`, for switching the winding inference off or for reading fibre traces, and the link tables with other counts are not included. With the same seed it gives the fit the same patches, points and rays at every step, so two fits differ only by the links.
 
 ```
 git clone https://github.com/ScrollPrize/villa && git -C villa checkout 521da2e0150349d3cbff46c549b5cec9ed479a37
@@ -13,9 +13,9 @@ $P fit/fit.py --window 8500 9000 --seed 101 --out runs/links_101 --links links/p
 python fit/score.py runs/links_101 runs/none_101                      # needs only NumPy
 ```
 
-The published fits had 2,474 links: the 2,468 in `links/paris4_z8500-9000.csv` and the six in `links/left_out.csv`. Give only the first file to fit the released set. That set alone has not been fitted.
+The published fits had 2,474 links: the 2,468 in `links/paris4_z8500-9000.csv` and the six in `links/left_out.csv`. Give only the first file to fit the released set. That set alone was fitted once, through a villa store ([result](../results/README.md#from-an-imported-file)).
 
-For the test with villa's `loss_weight_dense_spacing` at 600 add `--spacing-weight 600`. Without that option villa's default of 12 is used.
+For the tests with villa's `loss_weight_dense_spacing` at another value add `--spacing-weight 600` (or 150, or 50). Without that option villa's default of 12 is used.
 
 `score.py` prints for each run the hand-marked pairs with the right number of turns, the held-out patch area, the satisfied points and the jumps along the fibre traces, and the first run minus the second with a 95 % interval over whole groups. Give four runs (links, none, links, none) to get the mean of two seeds.
 

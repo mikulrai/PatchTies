@@ -2,6 +2,7 @@
 
     python surfaces/table.py                          # the main fits
     python surfaces/table.py surfaces/spacing_600     # the fits with loss_weight_dense_spacing 600, and how they differ from the main fits
+    python surfaces/table.py surfaces/spacing_150     # the same at 150 (and spacing_50), where only the steps along the patches were measured
 """
 import csv
 from pathlib import Path
@@ -29,7 +30,7 @@ def rates(s):
 
 def read(folder):
     blocks = {}
-    for r in csv.DictReader(open(folder / "blocks.csv")):
+    for r in csv.DictReader(open(folder / "blocks.csv")) if (folder / "blocks.csv").exists() else []:
         blocks.setdefault(r["surface"], {})[int(r["windings_from"]), int(r["degrees_from"])] = [float(r[c] or 0) for c in COL]
     patches = {r["patch"]: r for r in csv.DictReader(open(folder / "patch_steps.csv"))}
     return blocks, patches
@@ -48,18 +49,20 @@ links = lambda v: (v[1] - v[0] + v[3] - v[2]) / 2  # with minus without links, m
 folder = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE
 B, P = read(folder)
 main_B, main_P = read(HERE)
-keys = sorted(set().union(*(main_B[n] for n in NAMES), *(B[n] for n in NAMES)))
-table = lambda b: [np.array([b[n].get(k, [0] * len(COL)) for k in keys]) for n in NAMES]
-M, main_M = table(B), table(main_B)
-draw = np.random.default_rng(20261230).integers(0, len(keys), (10000, len(keys)))
-T = np.array(list(main_B["team_generation_19"].values())).sum(0)
-one, many, team = [rates(m.sum(0)) for m in M], [rates(m[draw].sum(1)) for m in M], rates(T)
+if B:
+    keys = sorted(set().union(*(main_B[n] for n in NAMES), *(B[n] for n in NAMES)))
+    table = lambda b: [np.array([b[n].get(k, [0] * len(COL)) for k in keys]) for n in NAMES]
+    M, main_M = table(B), table(main_B)
+    draw = np.random.default_rng(20261230).integers(0, len(keys), (10000, len(keys)))
+    T = np.array(list(main_B["team_generation_19"].values())).sum(0)
+    one, many, team = [rates(m.sum(0)) for m in M], [rates(m[draw].sum(1)) for m in M], rates(T)
 print(" " * 42 + "  no 101 with 101   no 211 with 211     team   with minus without links, mean of both seeds (95 %)")
-for k in one[0]:
-    line(k, [*(o[k] for o in one), np.nan if "team's" in k else team[k]],
-         (links([o[k] for o in one]), *np.percentile(links([m[k] for m in many]), [2.5, 97.5])))  # fmt: skip
-print("metres of line " + " ".join(f"{m.sum(0)[0] * KM:.1f}" for m in M), f"{T[0] * KM:.1f}",
-      "| area from the slices, cm2 " + " ".join(f"{m.sum(0)[0] * 20 * (9.6e-4) ** 2:.0f}" for m in M), f"{T[0] * 20 * (9.6e-4) ** 2:.0f}")  # fmt: skip
+if B:
+    for k in one[0]:
+        line(k, [*(o[k] for o in one), np.nan if "team's" in k else team[k]],
+             (links([o[k] for o in one]), *np.percentile(links([m[k] for m in many]), [2.5, 97.5])))  # fmt: skip
+    print("metres of line " + " ".join(f"{m.sum(0)[0] * KM:.1f}" for m in M), f"{T[0] * KM:.1f}",
+          "| area from the slices, cm2 " + " ".join(f"{m.sum(0)[0] * 20 * (9.6e-4) ** 2:.0f}" for m in M), f"{T[0] * 20 * (9.6e-4) ** 2:.0f}")  # fmt: skip
 rate = lambda s: np.moveaxis(s[..., 1:] / s[..., :1], -1, 0)
 for held, label in (("1", "steps per metre along held-out patches"), ("0", "steps per metre along patches in the fit")):
     q = per_metre(P, P, held)
@@ -68,10 +71,10 @@ for held, label in (("1", "steps per metre along held-out patches"), ("0", "step
     line(label, [*a, np.nan], (links(a), *np.percentile(links(x), [2.5, 97.5])))
 
 if folder.resolve() != HERE.resolve():
-    old, old_many = [rates(m.sum(0)) for m in main_M], [rates(m[draw].sum(1)) for m in main_M]
+    old, old_many = ([rates(m.sum(0)) for m in main_M], [rates(m[draw].sum(1)) for m in main_M]) if B else ([], [])
     for arm, name in ((0, "without links"), (1, "with links")):
         print(f"\nThis folder without links minus the main fits {name}, mean of both seeds (95 %)")
-        for k in one[0]:
+        for k in one[0] if B else []:
             d = lambda new, was: ((new[0][k] - was[arm][k]) + (new[2][k] - was[arm + 2][k])) / 2
             line(k, [], (d(one, old), *np.percentile(d(many, old_many), [2.5, 97.5])))
         for held, label in (("1", "steps per metre along held-out patches"), ("0", "steps per metre along patches in the fit")):

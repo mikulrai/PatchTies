@@ -1,6 +1,6 @@
 # Complete windings of the fits, with and without links
 
-120 complete windings of PHerc. Paris 4, z 8,500 to 9,000 (9.6 µm voxels, 4.8 mm high), from each of the four full fits of the main README: seeds 101 and 211, with the 2,474 links and without. About 526 cm² of surface per fit (area of the mesh; `windings.csv` and `table.py` give about 497 cm², cut length times height). They were written from the saved models with villa's own `save_mesh` (commit `521da2e`): windings 10 to 129, which are all output windings inside the outer shell (winding 130). The variant in which villa puts the verified patches into the surface is not used, because it would hide mistakes of the fit.
+120 complete windings of PHerc. Paris 4, z 8,500 to 9,000 (9.6 µm voxels, 4.8 mm high), from each of the four full fits at villa's default weights: seeds 101 and 211, with the 2,474 links and without. About 526 cm² of surface per fit (area of the mesh; `windings.csv` and `table.py` give about 497 cm², cut length times height). They were written from the saved models with villa's own `save_mesh` (commit `521da2e`): windings 10 to 129, which are all output windings inside the outer shell (winding 130). The variant in which villa puts the verified patches into the surface is not used, because it would hide mistakes of the fit.
 
 **The links help here too, by a small amount. No surface is free of steps across sheets.**
 
@@ -21,7 +21,7 @@ The same turn in XY cross-sections at places drawn by lot (`random.Random(202612
 | Scan above the paper threshold (82 of 255) | 58.8 % | 60.2 % | 59.0 % | 59.8 % | +1.1 (+0.8 to +1.5) |
 | Steps across sheets per metre | 52.0 | 48.0 | 49.8 | 47.9 | -3.0 (-5.7 to -0.3) |
 | On one and the same winding of the team's surface | 52.8 % | 61.4 % | 53.4 % | 61.8 % | +8.5 (+5.7 to +11.5) |
-| Steps per metre along held-out verified patches | 72.2 | 59.4 | 69.1 | 64.5 | -8.6 (-14.9 to +2.7), not established |
+| Steps per metre along held-out verified patches | 72.2 | 59.4 | 69.1 | 64.5 | -8.6 (-14.9 to +2.6), not established |
 | Steps per metre along the patches in the fit | 18.3 | 13.9 | 16.3 | 14.8 | -2.9 (-4.8 to -1.2) |
 
 `python table.py` recomputes the table. The rules were written before the first number ([RULE.txt](RULE.txt)).
@@ -58,7 +58,7 @@ Weight 600 without links against the default with links: steps across sheets −
 |---|---|
 | `sample/` | Windings 56 to 66 of both fits with seed 101, as tifxyz (`x.tif`, `y.tif`, `z.tif`, `meta.json`), 3.3 MB. All 480 windings are in the download [`paris4_z8500-9000_windings.zip`](../../../releases/latest) (39 MB) |
 | `windings.csv` | One line per winding and surface: area, all measures above |
-| `blocks.csv`, `patch_steps.csv` | The sums behind the table. The same two files for weight 600 are in `spacing_600/` |
+| `blocks.csv`, `patch_steps.csv` | The sums behind the table. The same two files for weight 600 are in `spacing_600/`. For weights 50 and 150 I measured only the steps along the patches (`spacing_50/`, `spacing_150/`) |
 | `table.py`, `measure.py` | Recompute the table (needs numpy); measure any tifxyz folder against the public scan and prediction (needs numpy, numba, numcodecs and tifffile; about 6 seconds for the sample in one slice). On the sample with links `measure.py --slices all` gives the numbers of `windings.csv` |
 
 Coordinates are XYZ in voxels of the 9.6 µm level of volume `20260411134726`. The grid step is 20 voxels (`scale` 0.05), rows run with z, columns run from the outside in, and -1 marks cells outside z 8,500 to 9,000. `area_cm2` in `meta.json` is villa's number: it counts 400 square voxels per cell and comes out about 30 % below the area of the mesh, because the grid is stretched in the scan. Winding numbers are those of each fit. Winding 61 of one fit need not be winding 61 of another everywhere. The rows of `team_generation_19` count the turns of the published grid from the inside, starting at 0.

@@ -1,15 +1,15 @@
 # Results of the fits
 
-`python results/table.py` recomputes the main test and `python results/table.py results/FOLDER` any other one. The numbers about the fitted surface come from `python surfaces/table.py`, those for weight 600 from `python surfaces/table.py surfaces/spacing_600`. `python links/check_links.py` compares the links with the hand marks, and `python -m unittest discover -s tests` runs the tests. All of this works offline, takes seconds and needs only NumPy.
+`python results/table.py` recomputes the main test and `python results/table.py results/FOLDER` any other one. The numbers about the fitted surface come from `python surfaces/table.py`, those for the other weights from `python surfaces/table.py surfaces/spacing_600` (or `spacing_150`, `spacing_50`). `python links/check_links.py` compares the links with the hand marks, and `python -m unittest discover -s tests` runs the tests. All of this works offline, takes seconds and needs only NumPy.
 
 | Folder | Test | Columns |
 |---|---|---|
 | this one | Main test, z 8,500 to 9,000, villa's default settings | `none`, `links`, `plain` |
-| `spacing_600/` | The same with `loss_weight_dense_spacing` at 600 instead of 12 | `none`, `links` |
+| `spacing_50/`, `spacing_150/`, `spacing_600/` | The same with `loss_weight_dense_spacing` at 50, 150 or 600 instead of 12 | `none`, `links` |
 | `confidence_0/` | The same with `shell_min_confidence` at 0 instead of 0.25 | `none`, `links` |
 | `without_inference/` | The main test with the team's winding inference switched off | `none`, `links` |
 | `fibre_traces_input/` | The main test with the team's automatic fibre traces as one more input | `none`, `links` |
-| `imported_file/` | The main test done as the front page says: the link file imported into a villa store, then villa's own `fit_spiral.py` | `none`, `links` (seed 101) |
+| `imported_file/` | The main test done as the front page says: the link file imported into a villa store, then villa's own `fit_spiral.py` | `none`, `links`, `unnamed` (seed 101) |
 | `second_section/` | z 15,300 to 15,800, 2,053 links from `links/second_section_z15000-16000.csv` | `none`, `links` |
 | `other_counts/` | The 2,474 links of the main test with other turn counts | `none`, `links`, `plain`, `again`, `v3`, `turnlinks` |
 
@@ -34,6 +34,9 @@ Every finished comparison is listed.
 |---|---:|---:|---|
 | Main test, default settings | 75.3 %, 76.0 % | 83.1 %, 83.4 % | +7.6 (+4.2 to +12.2) |
 | Main test from an imported file, villa's own program (seed 101) | 76.0 % | 83.2 % | +7.2 (+3.7 to +12.6) |
+| The same from a store without patch names (seed 101) | 76.0 % | 81.5 % | +5.5 (+0.0 to +12.2) |
+| `loss_weight_dense_spacing` 50 | 80.7 %, 85.8 % | 92.0 %, 87.1 % | +6.4 (+4.5 to +8.9) |
+| `loss_weight_dense_spacing` 150 | 92.5 %, 92.7 % | 92.5 %, 93.4 % | +0.4 (−0.2 to +1.3), no gain shown |
 | `loss_weight_dense_spacing` 600 | 93.4 %, 92.5 % | 93.2 %, 93.2 % | +0.2 (−0.4 to +0.8), no gain shown |
 | Without the team's winding inference | 47.2 %, 48.2 % | 71.1 %, 71.0 % | +23.4 (+16.2 to +31.9) |
 | With the team's automatic fibre traces | 80.5 %, 79.7 % | 83.0 %, 82.6 % | +2.7 (−0.1 to +5.0), no gain shown |
@@ -67,11 +70,12 @@ My fits read the links directly and set the random draws anew before every step.
 | Pairs right, of 1,244 | No links | Links |
 |---|---:|---:|
 | Imported file, villa's own `fit_spiral.py` | 946 | 1,035 |
+| The same, but patches without names in the store | 946 | 1,014 |
 | My fits, same seed | 937 | 1,034 |
 
 Before these fits started I had written down that a difference of up to 20 pairs counts as the same result ([rule](imported_file/RULE.txt)). Both are inside. The gain from the imported file is +7.2 points (+3.7 to +12.6): better in 14 groups, worse in 2.
 
-This holds for a store in which the patches [have their names](../links/README.md#patch-names). A fit from a store made with the loop in villa's README, where the names are empty, is still waiting for the graphics card.
+This is for a store in which the patches [have their names](../links/README.md#patch-names). The loop in villa's README leaves the names empty, and then only 1,117 of the 2,468 links join the right patches. I ran that too: 1,014 pairs are right, a gain of +5.5 points (+0.0 to +12.2). That is 21 pairs fewer than with names, which could be chance (1.7 points, −1.0 to +5.2). Import the patches with their names anyway, since otherwise more than half of the links are tied to other patches or to none.
 
 ## Weight 600
 
@@ -96,14 +100,55 @@ This holds for a store in which the patches [have their names](../links/README.m
 **What the weight does by itself** (600 minus default, both without links):
 
 - Better: marked pairs +17.3 points (+13.3 to +22.5), steps across sheets −9.6 per metre (−16.4 to −3.8), share on one winding of the team's surface +10.5 points (+6.7 to +14.1).
-- Worse: jumps along the hand-made fibre traces +226 (+147 to +318), steps along the patches in the fit +15.8 per metre (+10.2 to +22.0) and along the held-out patches +36.6 (+25.9 to +53.1).
+- Worse: jumps along the hand-made fibre traces +226.5 (+147 to +318.5), steps along the patches in the fit +15.8 per metre (+10.2 to +22.0) and along the held-out patches +36.6 (+25.9 to +53.1).
 - Not clear: held-out patch area −3.6 points (−10.8 to +7.0), hand-made fibre trace points −2.9 (−8.7 to +3.2), surface within 38 µm of a sheet +0.9 (−0.2 to +2.2).
 
 It also beats the links at the default setting, by 9.7 points on the marked pairs (+7.1 to +13.2).
 
 **What the links add at weight 600:** no gain on the marked pairs that can be shown. Three finer measures get a little better: surface within 38 µm of a sheet +0.7 points (+0.1 to +1.3), within 19 µm +1.1 (+0.4 to +1.8), and the mean of three shares explained [below](#in-the-unit-of-other-projects) +1.7 (+0.2 to +3.1). One gets a little worse: steps along the held-out patches +4.1 per metre (+0.1 to +11.9).
 
-So with this weight the fit follows the overall count better and the single patches worse. Fits with 50 and 150 are waiting for the graphics card. They should show whether most of the gain is there without the damage.
+So with this weight the fit follows the overall count better and the single patches worse.
+
+## Weights 50 and 150
+
+At 600 most pairs are right, but the turn number jumps far more often. So I ran the main test at two values in between. turncount had already seen in short fits that 200 helps too. I chose 50 and 150, and wrote down what would be compared, before any fit with them had run ([rule](RULE_spacing.txt); what it calls `fits_sp600` is `spacing_600/` here, with [its own rule](spacing_600/RULE.txt)).
+
+| Weight | Links | Marked pairs right (of 1,244) | In percent | Jumps along the hand-made fibre traces | Jumps per metre along the patches in the fit | Jumps per metre along the held-out patches | Held-out patch area satisfied | Trace points satisfied |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 12 | no | 937, 945 | 75.3, 76.0 % | 406, 396 | 18.3, 16.3 | 72.2, 69.1 | 53.4, 54.4 % | 69.0, 69.0 % |
+| 12 | yes | 1,034, 1,038 | 83.1, 83.4 % | 408, 398 | 13.9, 14.8 | 59.4, 64.5 | 57.7, 59.0 % | 72.2, 70.6 % |
+| 50 | no | 1,004, 1,067 | 80.7, 85.8 % | 417, 465 | 18.1, 17.4 | 70.4, 88.7 | 56.4, 47.0 % | 67.0, 67.6 % |
+| 50 | yes | 1,145, 1,084 | 92.0, 87.1 % | 444, 453 | 15.3, 16.4 | 67.9, 70.7 | 59.7, 61.0 % | 72.5, 70.3 % |
+| 150 | no | 1,151, 1,153 | 92.5, 92.7 % | 505, 510 | 20.4, 19.1 | 82.7, 78.9 | 57.1, 58.2 % | 69.5, 69.6 % |
+| 150 | yes | 1,151, 1,162 | 92.5, 93.4 % | 497, 512 | 20.8, 21.3 | 84.3, 84.4 | 54.4, 55.5 % | 70.1, 71.0 % |
+| 600 | no | 1,162, 1,151 | 93.4, 92.5 % | 629, 626 | 33.2, 32.8 | 108.2, 106.3 | 50.4, 50.1 % | 66.1, 66.1 % |
+| 600 | yes | 1,160, 1,159 | 93.2, 93.2 % | 606, 621 | 33.2, 33.2 | 111.5, 111.2 | 50.3, 50.0 % | 66.5, 67.0 % |
+
+Two values are seeds 101 and 211. The section above and [surfaces/](../surfaces/README.md) call the jumps along the patches steps.
+
+**What the weight does without links**, compared with weight 12, mean of both seeds:
+
+| | 50 | 150 | 600 |
+|---|---:|---:|---:|
+| Marked pairs, points | +7.6 (+3.0 to +13.4) | +17.0 (+12.9 to +21.6) | +17.3 (+13.3 to +22.5) |
+| Jumps along the hand-made fibre traces | +40 (+13 to +68) | +106.5 (+65.5 to +153.5) | +226.5 (+147 to +318.5) |
+| Jumps per metre along the patches in the fit | +0.5 (−1.2 to +2.2) | +2.5 (+0.0 to +4.9) | +15.8 (+10.2 to +22.0) |
+| Jumps per metre along the held-out patches | +8.9 (−1.2 to +14.0) | +10.2 (+3.9 to +19.6) | +36.6 (+25.9 to +53.1) |
+| Held-out patch area satisfied, points | −2.2 (−6.6 to +4.2) | +3.7 (−2.5 to +9.3) | −3.6 (−10.8 to +7.0) |
+
+**What the links change at each weight**, mean of both seeds:
+
+| | 12 | 50 | 150 | 600 |
+|---|---:|---:|---:|---:|
+| Marked pairs, points | +7.6 (+4.2 to +12.2) | +6.4 (+4.5 to +8.9) | +0.4 (−0.2 to +1.3) | +0.2 (−0.4 to +0.8) |
+| Jumps per metre along the patches in the fit | −2.9 (−4.8 to −1.2) | −1.9 (−3.4 to −0.5) | +1.3 (+0.1 to +2.6) | +0.2 (−1.2 to +1.5) |
+| Jumps per metre along the held-out patches | −8.6 (−14.9 to +2.6) | −10.3 (−17.8 to +3.5) | +3.6 (−0.0 to +10.6) | +4.1 (+0.1 to +11.9) |
+
+- At 150 without links almost as many pairs are right as at 600. It adds less than half as many jumps along the fibre traces as 600 does, and about a sixth as many along the patches in the fit.
+- 150 without links against the default with links: +9.3 points on the marked pairs (+6.4 to +12.3), but also 104.5 more jumps along the hand-made fibre traces (+58 to +156.5) and 5.4 more per metre along the patches in the fit (+2.8 to +8.4).
+- At 50 the links help, and the jumps along the patches in the fit become fewer too. But seed 101 gains 11.3 points and seed 211 only 1.4 (−4.0 to +6.8). Two seeds are not enough to say how large this gain is.
+- At 150 the links show no gain, and they add a few jumps along the patches in the fit.
+- This is one section, and I had looked at the marks before. So I do not call any of these values the best. I tried no others.
 
 ## Without the winding inference
 
@@ -157,11 +202,13 @@ OneSheet and sheetvote score the mean share of satisfied points on arcs, fibres 
 | | No links | Links | Gain (95 % interval) |
 |---|---:|---:|---|
 | Main test | 63.0 | 71.3 | +8.3 (+4.2 to +12.7) |
+| Weight 50 | 68.1 | 76.1 | +8.0 (+4.9 to +11.1) |
+| Weight 150 | 78.9 | 80.2 | +1.3 (−0.2 to +2.9), no gain shown |
 | Weight 600 | 77.5 | 79.1 | +1.7 (+0.2 to +3.1) |
 | With the team's fibre traces | 64.2 | 68.6 | +4.4 (+2.0 to +6.6) |
 | Second section (no arcs there, so two shares) | 71.5 | 71.1 | −0.4 (−3.2 to +2.6), no gain shown |
 
-Means of both seeds. This is a second reading of the same fits, not a new test: I had seen the shares of the main fits before I wrote this rule down. In the row with the team's traces, the share on hand-made traces is not a fair test, for the reason given [above](#with-the-teams-fibre-traces). OneSheet reports +6.7 (+4.6 to +9.1) for its counts on verified patches, as the mean of three windows of 1,000 slices, one of which contains my first section. The patch sets and villa versions differ, so this is only a rough comparison.
+Means of both seeds. At weight 50 the two seeds gain 15.1 and 0.9, so that row is uncertain. This is a second reading of the same fits, not a new test: I had seen the shares of the main fits before I wrote this rule down. In the row with the team's traces, the share on hand-made traces is not a fair test, for the reason given [above](#with-the-teams-fibre-traces). OneSheet reports +6.7 (+4.6 to +9.1) for its counts on verified patches, as the mean of three windows of 1,000 slices, one of which contains my first section. The patch sets and villa versions differ, so this is only a rough comparison.
 
 ## The picture of all pairs
 

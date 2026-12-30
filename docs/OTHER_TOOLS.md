@@ -2,7 +2,7 @@
 
 Many projects make automatic winding constraints for the spiral fit, and several cover more windows or scrolls than this one. These numbers come from their own pages, on hand marks of PHerc. Paris 4:
 
-- [turncount](https://github.com/YKZidan/turncount): raising villa's `loss_weight_dense_spacing` from 12 to 600 lifts short fits with the team's store and verified patches from 72 to 89 % right pairs (mean over the groups of marks, with `shell_min_confidence` at 0). [My full fits with 600](../results/README.md#weight-600), with `shell_min_confidence` at villa's 0.25, go from 76 to 93 % of all pairs.
+- [turncount](https://github.com/YKZidan/turncount): raising villa's `loss_weight_dense_spacing` from 12 to 600 lifts short fits with the team's store and verified patches from 72 to 89 % right pairs (mean over the groups of marks, with `shell_min_confidence` at 0). [My full fits with 600](../results/README.md#weight-600), with `shell_min_confidence` at villa's 0.25, go from 76 to 93 % of all pairs, and [those with 150](../results/README.md#weights-50-and-150) do about the same, with fewer jumps than at 600 but more than at 12. turncount also reports short fits at 200, which helped too.
 - [OneSheet](https://github.com/praysimanjuntak/onesheet): +6.7 points with its counts on verified patches, three windows of 1,000 slices.
 - [sheetvote](https://github.com/samvsnvsn/sheetvote): its own patches, numbered by [sheetwalk](https://github.com/musicowololo-source/sheetwalk), beat verified patches by 8.2 points in the same three windows.
 - [Gyre](https://github.com/conjfrnk/gyre): from 71 to 96 % of 286 marks at z 15,168 to 15,744, which overlaps my second section, where I show no gain.

@@ -3,7 +3,8 @@
 **The tests**
 
 - One scroll, two sections of 500 slices, two seeds. At villa's default setting the gain is shown in one of the two. Seven of the 24 groups of the first section hold 85 % of its marked pairs.
-- With `loss_weight_dense_spacing` at 600 the links show no gain on the marked pairs. That was tested in the first section only.
+- With `loss_weight_dense_spacing` at 150 or 600 the links show no gain on the marked pairs. At 50 they do, but most of that gain comes from one of the two seeds. The weights were tested in the first section only.
+- The higher weights have a price: the fitted turn number jumps more often along fibres and patches. At 50 and 150 I did not measure whether the surface lies on papyrus or how often it steps across sheets. I did that only at 12 and 600.
 - This is not a blind test. The fits never saw the marked pairs, and the pairs did not choose any link of the fits. But I had looked at them while designing the method, those of the second section too, and the team's fields may have been made with knowledge of the same places.
 - The score that ranks the links was trained on marked pairs at z 10,000 to 11,000 and on two published surfaces. Marked groups that touch that range are left out of the tests.
 - Held-out patches and fibre traces show no proven gain. 97 of the 165 traces lie on patches that the fits were given.

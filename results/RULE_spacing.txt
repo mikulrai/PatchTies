@@ -1,0 +1,13 @@
+Written before any fit below was started and before any number of it was seen (time below is the clock of the machine).
+
+WHY. In the full fits of fits_sp600 the setting loss_weight_dense_spacing 600 (turncount's proposal) counts far more pairs right than the default 12 (93 % against 76 %), but the fitted turns jump more often along hand-made fibre traces (+56 %) and along the verified patches in the fit (about twice as often). Links add nothing on top of 600. Nothing is known about values in between: whether most of the gain is there without the damage, and whether links help there.
+
+FITS. As fits_sp600 (window z 8,500 to 9,000 of PHerc. Paris 4, 30,000 steps, same harness and input), with loss_weight_dense_spacing 50 and 150 and nothing else changed. The two values are chosen as about even steps on a logarithmic scale between 12 and 600, before any short or full fit with them.
+  weight 50 and 150, each without links and with the same 2,474 links, seeds 101 and 211: eight fits.
+
+NUMBERS. Hand-marked pairs with the right count, of 1,244 in 24 groups, and beside it the jumps along the 165 hand-made fibre traces and the steps per metre along the verified patches in the fit and held out (surfaces/RULE.txt R5). Differences with 95 % intervals as in fits_sp600/RULE.txt (whole groups; for traces and patches whole traces and patches), mean of the two seeds.
+  1. links minus none at each weight, for the pairs: interval above zero = the links help at this weight.
+  2. each weight without links minus weight 12 without links, for all four numbers.
+All eight fits are reported in one table with weights 12 and 600, whatever they show. No value is called the best one from this table: it is one section, and the marks have been looked at. No further values are tried after these.
+A fit with a non-finite step or fewer than 30,000 steps is reported as failed. What is not finished by the deadline is called not finished.
+Wed 30 Dec 2026 08:20:03 AM PST
