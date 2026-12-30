@@ -8,6 +8,7 @@
 | `spacing_600/` | The same with `loss_weight_dense_spacing` at 600 instead of 12 | `none`, `links` |
 | `confidence_0/` | The same with `shell_min_confidence` at 0 instead of 0.25 | `none`, `links` |
 | `without_inference/` | The main test with the team's winding inference switched off | `none`, `links` |
+| `fibre_traces_input/` | The main test with the team's automatic fibre traces as one more input | `none`, `links` |
 | `second_section/` | z 15,300 to 15,800, 2,053 links from `links/second_section_z15000-16000.csv` | `none`, `links` |
 | `other_counts/` | The 2,474 links of the main test with other turn counts | `none`, `links`, `plain`, `again`, `v3`, `turnlinks` |
 
@@ -24,7 +25,7 @@
 
 ## All full fits
 
-30,000 steps, villa commit `521da2e`, 9.6 µm voxels. All fits of z 8,500 to 9,000 had the same input: 1,505 verified patches, their overlaps, the normals, the outer shell and the team's winding inference store. The links come on top. Another 358 patches were held out, and no link touches them. villa also reads hand-marked windings, fibre traces and tracks by default. No fit here was given any of them, also not the team's automatic fibre traces.
+30,000 steps, villa commit `521da2e`, 9.6 µm voxels. All fits of z 8,500 to 9,000 had the same 1,505 verified patches, their overlaps, the normals and the outer shell. All except those in `without_inference/` also had the team's winding inference store. The links come on top. Another 358 patches were held out, and no link touches them. villa also reads hand-marked windings and fibre traces by default, and it can read tracks. No fit here had any of these, except the four in `fibre_traces_input/`, which had the team's automatic fibre traces.
 
 Every finished comparison is listed.
 
@@ -33,6 +34,7 @@ Every finished comparison is listed.
 | Main test, default settings | 75.3 %, 76.0 % | 83.1 %, 83.4 % | +7.6 (+4.2 to +12.2) |
 | `loss_weight_dense_spacing` 600 | 93.4 %, 92.5 % | 93.2 %, 93.2 % | +0.2 (−0.4 to +0.8), no gain shown |
 | Without the team's winding inference | 47.2 %, 48.2 % | 71.1 %, 71.0 % | +23.4 (+16.2 to +31.9) |
+| With the team's automatic fibre traces | 80.5 %, 79.7 % | 83.0 %, 82.6 % | +2.7 (−0.1 to +5.0), no gain shown |
 | `shell_min_confidence` 0 | 74.6 %, 75.0 % | 83.2 %, 84.3 % | +9.0 (+5.4 to +13.4) |
 | Second section, 1,188 pairs in 35 groups | 81.1 %, 79.0 % | 81.7 %, 81.3 % | +1.5 (−2.2 to +4.7), no gain shown |
 | Same links, counts from the team's model v3 | 75.3 %, 76.0 % | 82.5 %, 83.4 % | +7.3 (+4.1 to +11.7) |
@@ -41,7 +43,7 @@ Every finished comparison is listed.
 
 Two percentages are seeds 101 and 211. The intervals resample whole groups of marks.
 
-For weight 600, the fits without the winding inference, `shell_min_confidence` 0, the second section and the counts of v3 and TurnLinks I wrote down what decides before the first number was seen. For the main test and the plain count there is no such rule.
+For most tests I wrote down what decides before I saw the first number. The exceptions are the main test and the plain count. The rule for the fits without the winding inference and with fibre traces is [here](RULE_team_inputs.txt).
 
 ### The main test
 
@@ -51,8 +53,8 @@ For weight 600, the fits without the winding inference, `shell_min_confidence` 0
 | Surface within 38 µm of a predicted sheet | 71.0 % | 71.3 % | 73.0 % | 72.7 % | +1.7 (+1.1 to +2.3) |
 | Steps across sheets per metre of surface | 52.0 | 49.8 | 48.0 | 47.9 | −3.0 (−5.7 to −0.3) |
 | Held-out patch area satisfied | 53.4 % | 54.4 % | 57.7 % | 59.0 % | +4.4 (−2.8 to +9.3), no gain shown |
-| Fibre trace points satisfied (of 5,420) | 69.0 % | 69.0 % | 72.2 % | 70.6 % | +2.4 (−4.4 to +9.7), no gain shown |
-| Jumps along the fibre traces (in 5,255 steps) | 406 | 396 | 408 | 398 | none |
+| Hand-made fibre trace points satisfied (of 5,420) | 69.0 % | 69.0 % | 72.2 % | 70.6 % | +2.4 (−4.4 to +9.7), no gain shown |
+| Jumps along the hand-made fibre traces (in 5,255 steps) | 406 | 396 | 408 | 398 | none |
 
 The marked pairs lie 1 to 6 turns apart and come from 24 groups. Over the two seeds 15 groups improved, 3 got worse and 6 stayed the same. Between neighbouring turns the share of wrong counts fell from 9.3 % to 5.0 %. A surface half way between two windings reaches 60 % in the second row by chance ([surfaces](../surfaces/README.md)).
 
@@ -67,20 +69,20 @@ The marked pairs lie 1 to 6 turns apart and come from 24 groups. Over the two se
 | Seeds 101 and 211 | Default | Default + links | Weight 600 | Weight 600 + links |
 |---|---:|---:|---:|---:|
 | Marked pairs with the right count (of 1,244) | 937, 945 | 1,034, 1,038 | 1,162, 1,151 | 1,160, 1,159 |
-| Jumps along the fibre traces | 406, 396 | 408, 398 | 629, 626 | 606, 621 |
+| Jumps along the hand-made fibre traces | 406, 396 | 408, 398 | 629, 626 | 606, 621 |
 | Steps per metre along the patches in the fit | 18.3, 16.3 | 13.9, 14.8 | 33.2, 32.8 | 33.2, 33.2 |
 | Steps per metre along the held-out patches | 72.2, 69.1 | 59.4, 64.5 | 108.2, 106.3 | 111.5, 111.2 |
 | Steps across sheets per metre of surface | 52.0, 49.8 | 48.0, 47.9 | 41.3, 41.2 | 42.6, 42.2 |
 | Surface within 38 µm of a predicted sheet | 71.0, 71.3 % | 73.0, 72.7 % | 72.1, 72.1 % | 72.7, 72.8 % |
 | On one winding of the team's surface | 52.8, 53.4 % | 61.4, 61.8 % | 63.8, 63.3 % | 63.3, 62.4 % |
 | Held-out patch area satisfied | 53.4, 54.4 % | 57.7, 59.0 % | 50.4, 50.1 % | 50.3, 50.0 % |
-| Fibre trace points satisfied | 69.0, 69.0 % | 72.2, 70.6 % | 66.1, 66.1 % | 66.5, 67.0 % |
+| Hand-made fibre trace points satisfied | 69.0, 69.0 % | 72.2, 70.6 % | 66.1, 66.1 % | 66.5, 67.0 % |
 
 **What the weight does by itself** (600 minus default, both without links):
 
 - Better: marked pairs +17.3 points (+13.3 to +22.5), steps across sheets −9.6 per metre (−16.4 to −3.8), share on one winding of the team's surface +10.5 points (+6.7 to +14.1).
-- Worse: jumps along the fibre traces +226 (+147 to +318), steps along the patches in the fit +15.8 per metre (+10.2 to +22.0) and along the held-out patches +36.6 (+25.9 to +53.1).
-- Not clear: held-out patch area −3.6 points (−10.8 to +7.0), fibre trace points −2.9 (−8.7 to +3.2), surface within 38 µm of a sheet +0.9 (−0.2 to +2.2).
+- Worse: jumps along the hand-made fibre traces +226 (+147 to +318), steps along the patches in the fit +15.8 per metre (+10.2 to +22.0) and along the held-out patches +36.6 (+25.9 to +53.1).
+- Not clear: held-out patch area −3.6 points (−10.8 to +7.0), hand-made fibre trace points −2.9 (−8.7 to +3.2), surface within 38 µm of a sheet +0.9 (−0.2 to +2.2).
 
 It also beats the links at the default setting, by 9.7 points on the marked pairs (+7.1 to +13.2).
 
@@ -97,16 +99,35 @@ The team's winding inference is a store of rays through the scroll on which its 
 | Marked pairs with the right count (of 1,244) | 587, 600 | 885, 883 | 937, 945 | 1,034, 1,038 |
 | The same in percent | 47.2, 48.2 | 71.1, 71.0 | 75.3, 76.0 | 83.1, 83.4 |
 | Held-out patch area satisfied | 38.7, 35.2 % | 53.3, 49.7 % | 53.4, 54.4 % | 57.7, 59.0 % |
-| Fibre trace points satisfied | 66.2, 69.6 % | 68.0, 67.5 % | 69.0, 69.0 % | 72.2, 70.6 % |
-| Jumps along the fibre traces | 376, 400 | 407, 410 | 406, 396 | 408, 398 |
+| Hand-made fibre trace points satisfied | 66.2, 69.6 % | 68.0, 67.5 % | 69.0, 69.0 % | 72.2, 70.6 % |
+| Jumps along the hand-made fibre traces | 376, 400 | 407, 410 | 406, 396 | 408, 398 |
 
 - Links alone: +23.4 points on the marked pairs (+16.2 to +31.9). The winding inference alone: +27.9 (+19.8 to +35.3). Links minus winding inference: −4.6 (−7.9 to +1.7), so no difference shown.
 - **The two are not independent.** My count reads the rays of the winding inference at the places of the links ([how](../docs/METHOD.md)). So this does not show that links work where the team has no such model run. It shows how much of its effect 2,474 links carry into a fit.
-- On held-out patches (+14.6, −2.3 to +30.3) and fibre traces (−0.1, −5.5 to +4.4) no gain is shown for the links.
+- On held-out patches (+14.6, −2.3 to +30.3) and hand-made fibre traces (−0.1, −5.5 to +4.4) no gain is shown for the links.
+
+## With the team's fibre traces
+
+The team publishes automatic traces of the papyrus fibres, and villa can read them as an input. These four fits are the main test with that input switched on (`input_use_fibers`). I cut the 61,523 traces that touch this section out of the published file [`fibers.afv`](../docs/DATA.md). villa's own code read them and looked for contacts with the patches, at its default settings and as at the start of any fit. It could use 56,632 of them, and 2,394 touch a patch that went into the fit.
+
+| Seeds 101 and 211 | Neither | Team's traces | Links | Both |
+|---|---:|---:|---:|---:|
+| Marked pairs with the right count (of 1,244) | 937, 945 | 1,002, 991 | 1,034, 1,038 | 1,033, 1,028 |
+| The same in percent | 75.3, 76.0 | 80.5, 79.7 | 83.1, 83.4 | 83.0, 82.6 |
+| Held-out patch area satisfied | 53.4, 54.4 % | 56.0, 55.8 % | 57.7, 59.0 % | 54.1, 57.9 % |
+| Points of the hand-made traces satisfied | 69.0, 69.0 % | 66.4, 65.6 % | 72.2, 70.6 % | 65.7, 67.3 % |
+| Jumps along the hand-made traces | 406, 396 | 419, 470 | 408, 398 | 428, 460 |
+
+- Fibre traces alone: +4.5 points on the marked pairs (+0.9 to +9.1). Links alone: +7.6 (+4.2 to +12.2). The links bring 3.2 points more (+1.1 to +5.7): better in 16 groups, worse in 3.
+- Links in a fit that already has the traces: +2.7 points (−0.1 to +5.0). Both seeds go up, but the interval includes 0, so by my rule no gain is shown.
+- For the other rows no difference is shown. The closest is the number of jumps: 43.5 more with the team's traces than without (−1.5 to +92.0).
+- The two rows on hand-made traces are not a fair test. They should favour the fits with automatic traces, because 78 % of the points of the hand-made traces lie within 2 voxels of an automatic one.
+
+I made these fits with the same program as the main test. The published version, `fit/fit.py`, cannot read fibre traces yet.
 
 ## The second section
 
-z 15,300 to 15,800. The fits there were already better without links, and the change with links could be chance. There is no gain on held-out patches (+0.7, −9.5 to +11.6) or fibre traces (−1.2, −4.9 to +3.0) either. Its 2,053 links were cut from a set made for z 15,000 to 16,000 in one piece, with the rules of the first section ([the file](../links/README.md#the-links-of-the-second-section)).
+z 15,300 to 15,800. The fits there were already better without links, and the change with links could be chance. There is no gain on held-out patches (+0.7, −9.5 to +11.6) or hand-made fibre traces (−1.2, −4.9 to +3.0) either. Its 2,053 links were cut from a set made for z 15,000 to 16,000 in one piece, with the rules of the first section ([the file](../links/README.md#the-links-of-the-second-section)).
 
 ## Other turn counts
 
@@ -122,9 +143,10 @@ OneSheet and sheetvote score the mean share of satisfied points on arcs, fibres 
 |---|---:|---:|---|
 | Main test | 63.0 | 71.3 | +8.3 (+4.2 to +12.7) |
 | Weight 600 | 77.5 | 79.1 | +1.7 (+0.2 to +3.1) |
+| With the team's fibre traces | 64.2 | 68.6 | +4.4 (+2.0 to +6.6) |
 | Second section (no arcs there, so two shares) | 71.5 | 71.1 | −0.4 (−3.2 to +2.6), no gain shown |
 
-Means of both seeds. This is a second reading of the same fits, not a new test: I had seen the shares of the main fits before I wrote this rule down. OneSheet reports +6.7 (+4.6 to +9.1) for its counts on verified patches, as the mean of three windows of 1,000 slices, one of which contains my first section. The patch sets and villa versions differ, so this is only a rough comparison.
+Means of both seeds. This is a second reading of the same fits, not a new test: I had seen the shares of the main fits before I wrote this rule down. In the row with the team's traces, the share on hand-made traces is not a fair test, for the reason given [above](#with-the-teams-fibre-traces). OneSheet reports +6.7 (+4.6 to +9.1) for its counts on verified patches, as the mean of three windows of 1,000 slices, one of which contains my first section. The patch sets and villa versions differ, so this is only a rough comparison.
 
 ## The picture of all pairs
 

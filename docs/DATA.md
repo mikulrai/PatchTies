@@ -6,7 +6,8 @@ All inputs come from the Vesuvius Challenge open data for PHerc. Paris 4. Nothin
 |---|---|---|
 | CT volume `20260411134726` (scan `20260311024914`, 2.4 µm, used at 9.6 µm) | [volume record](https://scrollprize.org/data_browser/PHercParis4) | CC BY-NC 4.0 |
 | Gradient and normal fields, winding rays, scroll axis | [October 2026 spiral release](https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHercParis4/representations/spiral/20260411134726-spiral-dataset-20261019084150/umbilicus.json), folder `20260411134726-spiral-dataset-20261019084150` | Vesuvius Challenge open data, see the record |
-| Verified patches, outer shell, marked windings, fibre traces | same release. villa finds the overlaps between the patches itself | same |
+| Verified patches, outer shell, marked windings, hand-made fibre traces | same release. villa finds the overlaps between the patches itself | same |
+| Automatic fibre traces, only for the [fits with that input](../results/README.md#with-the-teams-fibre-traces) | [fibers.afv](https://dl.ash2txt.org/datasets/spiral_datasets/PHercParis4/fibers.afv) on the data server of the Vesuvius Challenge | same |
 | Winding surface model v3 (optional) | [scrollprize/winding_surface_model_v3](https://huggingface.co/scrollprize/winding_surface_model_v3), revision `c465422` | no licence tag when read, not included here |
 | villa at `521da2e0150349d3cbff46c549b5cec9ed479a37` | [ScrollPrize/villa](https://github.com/ScrollPrize/villa/tree/521da2e0150349d3cbff46c549b5cec9ed479a37) | MIT |
 

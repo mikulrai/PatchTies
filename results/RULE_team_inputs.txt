@@ -1,0 +1,36 @@
+RULE for the fits with and without the team's own inputs (written 30 Dec 2026, 04:30 Pacific, before any of the new fits was started and before any score of a new arm was seen)
+
+WHY  The prize rules ask that inputs made for the spiral fit are compared with the team's own ones: their fibre traces and their winding inference model.
+
+WINDOW AND FIT  PHerc. Paris 4, z 8,500 to 9,000, villa commit 521da2e, 30,000 steps, villa's default settings, shell_min_confidence 0.25, 1,505 training patches, 358 patches held out. The same harness files as the published fits.
+ARMS  All arms have the verified patches, their overlaps from villa's detector, the published normals and the outer shell.
+  P    winding inference off, no links                      seeds 101, 211   new
+  PL   winding inference off, our 2,474 links               seeds 101, 211   new
+  PW   winding inference on, no links                       seeds 101, 211   published ("none")
+  PWL  winding inference on, our links                      seeds 101, 211   published ("links")
+  PF   PW + the team's automatic fibre traces               seeds 101, 211   new
+  PFL  PWL + the team's automatic fibre traces              seeds 101, 211   new
+Winding inference off means villa's switch input_use_winding_inference = false and nothing else. Fibre traces on means villa's switch input_use_fibers = true with the automatic traces the team published, taken in by villa's own code. The hand-made traces in eval_fibers are test marks and never an input.
+
+QUESTIONS
+ 1  Links against the winding inference model: PL minus P beside PW minus P, and their difference (PL minus PW).
+ 2  Do links add to what the team has: PWL minus PW (known: +7.6 points) and PFL minus PF.
+ 3  Fibre traces against links: PF minus PW beside PWL minus PW, and their difference (PF minus PWL).
+DECIDING NUMBER  Hand-marked pairs right of 1,244 (rounded fitted turn difference equals the marked one), mean of the two seeds, 95 % interval from 20,000 draws of whole annotation groups (24), the same draw for both seeds and both arms, random seed 0, as in two_seeds.py.
+WORDS  A minus B is "better" when both seeds are positive and the interval is above 0, "worse" when both seeds are negative and the interval is below 0, else "no difference shown".
+ALSO REPORTED WHATEVER THEY SHOW  each seed alone, held-out patch area, points and jumps on the hand-made fibre traces. The last one is not a fair test for PF and PFL, because automatic traces may follow the same fibres; the overlap is counted and said.
+NOT ALLOWED  other settings or weights for one arm, more seeds until it works, another choice of traces after a score was seen, leaving out groups. A fit that crashes is started again with the same command. What is not finished by the deadline is called not finished.
+
+KNOWN BEFORE  The published numbers of PW and PWL (937 and 945; 1,034 and 1,038). No fit without the winding inference and none with fibre traces has been scored by us.
+
+
+CHANGES after RULE.txt, each made before any score of a new arm at 30,000 steps was seen. RULE.txt itself is unchanged.
+
+30 Dec 2026, 06:50 Pacific  Overlap file. My copy of the study folder held a second detection of the patch overlaps for z 8,500 to 9,000. It has the same 552 edges in the same order and the same 2,017 pairs in the fit, but numbers that differ by rounding. The four published fits used the first detection. The new arms now use that same first file, byte for byte. No fit of a new arm had been started.
+30 Dec 2026, 06:37 Pacific  Compiler headers. The local copy of the environment had no Python C headers, so the first GPU step stopped. env.sh now points the compiler to a copy of the headers in this folder. No number changes by this.
+30 Dec 2026, 05:54 Pacific  Scoring of PF and PFL. The harness refuses to score hand-made traces when fibres were an input. The score is now written with the mark "not an independent test", as RULE.txt says.
+
+
+NOTE written AFTER THE SCORES, 30 Dec 2026. A check of these fits found two differences from the main fits that the rule does not name. Neither changes a setting or an input.
+1  Four files of the harness are edited copies. They read the numbers of the section from a file instead of from the code, with the same values.
+2  The published fits with seed 101 ran on an RTX A4000, the new ones on an RTX A5000. The published fit links_101 was once repeated on another card (1,028 pairs right instead of 1,034). With that repeat, links minus fibre traces is +2.9 points (+0.9 to +5.4).

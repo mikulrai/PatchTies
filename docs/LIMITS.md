@@ -7,7 +7,7 @@
 - This is not a blind test. The fits never saw the marked pairs, and the pairs did not choose any link of the fits. But I had looked at them while designing the method, those of the second section too, and the team's fields may have been made with knowledge of the same places.
 - The score that ranks the links was trained on marked pairs at z 10,000 to 11,000 and on two published surfaces. Marked groups that touch that range are left out of the tests.
 - Held-out patches and fibre traces show no proven gain. 97 of the 165 traces lie on patches that the fits were given.
-- The fits had no human winding points, no fibre traces and no tracks as input. I do not know yet what the links add to a fit that has them. villa reads marks and fibres by default, so "default" on these pages means villa's default numbers, not its default inputs.
+- No fit had human winding points or tracks as input, so I do not know what the links add to a fit that has them. Four fits had the team's automatic fibre traces, and there no gain is shown for the links: +2.7 points (−0.1 to +5.0). villa reads marks and fibres by default, so "default" on these pages means villa's default numbers, not its default inputs.
 - No fit has used the whole-scroll set. Full fits from a file imported into a villa store are not finished.
 
 **The links**

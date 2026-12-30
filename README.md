@@ -4,7 +4,7 @@ The spiral fit unrolls a Herculaneum scroll in software, and it still loses coun
 
 PatchTies makes such pairs automatically. It takes two verified patches that face each other, counts the turns between them from fields the team already publishes, and ties them together with that number. I call this a link. There are 122,423 of them here, for z 4,500 to 17,500 of PHerc. Paris 4. That is about three quarters of its height; below it there are almost no verified patches.
 
-**In full fits with villa's default weights the links cut the wrong counts by almost a third:** from 307 to 210 of 1,244 hand-marked pairs, and from 299 to 206 with a second random seed. I also ran full fits with one weight raised, as [turncount](https://github.com/YKZidan/turncount) proposes. That setting counts better than my links do, and it makes other things worse. Both are in the table below.
+**In full fits with villa's default weights the links cut the wrong counts by almost a third:** from 307 to 210 of 1,244 hand-marked pairs, and from 299 to 206 with a second random seed. I also ran full fits with one weight raised, as [turncount](https://github.com/YKZidan/turncount) proposes. That setting counts better than my links do, and it makes other things worse. Both are in the table below. The team's automatic fibre traces, given to the same fits, also help, but less than my links: +4.5 points against +7.6.
 
 I set the direction. AI agents wrote the code and ran the tests.
 
@@ -14,7 +14,7 @@ I set the direction. AI agents wrote the code and ran the tests.
 
 ## Result
 
-These are full villa fits of 30,000 steps, z 8,500 to 9,000, with the team's winding inference always on. One verified patch in five was held out. villa also reads hand-marked windings and fibre traces by default, but no fit here was given any. Each cell gives seeds 101 and 211.
+These are full villa fits of 30,000 steps, z 8,500 to 9,000, with the team's winding inference always on. One verified patch in five was held out. villa also reads hand-marked windings and fibre traces by default, but no fit in this table was given any. Each cell gives seeds 101 and 211.
 
 | | Default | Default + links | Weight 600 | Weight 600 + links |
 |---|---:|---:|---:|---:|
@@ -30,6 +30,14 @@ A jump is a place where the fitted turn number changes along a patch or a fibre,
 - Links on top of weight 600: +0.2 points (−0.4 to +0.8), so no gain shown. Three finer measures get a little better and one a little worse ([numbers](results/README.md#weight-600)).
 
 **About the weight.** turncount raises villa's `loss_weight_dense_spacing` from 12 to 600 and found that this helps in short fits. Its page says that nobody had tried it in a full fit, so I did. (turncount also sets `shell_min_confidence` to 0. I kept villa's 0.25.) At full length the weight gives by far the best counts, and the surface crosses between sheets less often. But the turn number jumps almost twice as often along the patches that went into the fit, and about 55 % more often along hand-traced fibres. Fits with values in between, 50 and 150, are waiting for the graphics card, with and without links.
+
+**With the team's automatic fibre traces.** villa can read these too, so I gave the same fits all 61,523 that touch this section, at the default weights:
+
+| | Neither | Team's traces | My links | Both |
+|---|---:|---:|---:|---:|
+| Marked pairs counted right | 75.3, 76.0 % | 80.5, 79.7 % | 83.1, 83.4 % | 83.0, 82.6 % |
+
+The traces alone bring +4.5 points (+0.9 to +9.1), and the links 3.2 points more than that (+1.1 to +5.7). In a fit that already has the traces, the links add 2.7 points, which could still be chance (−0.1 to +5.0). [Table](results/README.md#with-the-teams-fibre-traces)
 
 **Without the team's winding inference** the links do much more. Nothing else in these fits then sets the spacing of the turns, so the start is low. The links raise the right counts from 47.2 and 48.2 % to 71.1 and 71.0 % (+23.4 points, +16.2 to +31.9). The winding inference by itself brings them to 75.3 and 76.0 %. The two are not independent: my count reads winding rays that the team's model made. [Table](results/README.md#without-the-winding-inference)
 
@@ -68,7 +76,7 @@ python -m patchties patches --window 8500 9000 --out verified_patches        # 6
 python -m patchties make --patches verified_patches/ --window 8500 9000 --cache cache --fetch --max-mib 1024 --out my_links   # 517 MB, 3,939 links
 ```
 
-More: [how the counting works](docs/METHOD.md), [data and times](docs/DATA.md), [checking links by hand](docs/HANDOFF.md). `python results/table.py` recomputes the first and third row of the table above, `python surfaces/table.py` the other two ([all commands](results/README.md)). [fit/](fit/README.md) has the program that ran and scored the fits.
+More: [how the counting works](docs/METHOD.md), [data and times](docs/DATA.md), [checking links by hand](docs/HANDOFF.md). `python results/table.py` recomputes the first and third row of the first table above, `python surfaces/table.py` the other two, and `python results/table.py results/fibre_traces_input` the fits with fibre traces ([all commands](results/README.md)). [fit/](fit/README.md) has the program that ran and scored the fits.
 
 ## On the papyrus
 
@@ -82,7 +90,7 @@ More pictures: [four places drawn by lot](results/README.md#four-places-drawn-by
 
 - My rule for choosing places, two that agree, has shown [no gain over a simpler one](results/README.md#short-fits).
 - In the fits, counts from the team's model v3 and from [TurnLinks](https://github.com/marttibot/turnlinks) at the same places do about as well as mine. On single hand-marked pairs both are better: 6,962 and 6,847 of 7,450 right, against 6,739.
-- Running or waiting on 30 December: fits with the team's automatic fibre traces, fits from an imported file, fits with the weight at 50 and 150, fits with the simpler choice of places, and fits in three windows of 1,000 slices. The results will be added here.
+- Running or waiting on 30 December: fits from an imported file, fits with the weight at 50 and 150, fits with the simpler choice of places, and fits in three windows of 1,000 slices. The results will be added here.
 - One scroll, two sections, two seeds. No fit has used the whole-scroll file. [More limits](docs/LIMITS.md)
 
 [Other tools for this job](docs/OTHER_TOOLS.md), some with larger tests than mine.
