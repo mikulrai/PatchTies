@@ -1,6 +1,6 @@
 # Results of the fits
 
-`python results/table.py` recomputes the main test and `python results/table.py results/FOLDER` any other one. The numbers about the fitted surface come from `python surfaces/table.py`, those for the other weights from `python surfaces/table.py surfaces/spacing_600` (or `spacing_150`, `spacing_50`). `python links/check_links.py` compares the links with the hand marks, and `python -m unittest discover -s tests` runs the tests. All of this works offline, takes seconds and needs only NumPy.
+`python results/table.py` recomputes the main test and `python results/table.py results/FOLDER` any other one except `three_windows/`, which has its own script. The numbers about the fitted surface come from `python surfaces/table.py`, those for the other weights from `python surfaces/table.py surfaces/spacing_600` (or `spacing_150`, `spacing_50`). `python links/check_links.py` compares the links with the hand marks, and `python -m unittest discover -s tests` runs the tests. All of this works offline, takes seconds and needs only NumPy.
 
 | Folder | Test | Columns |
 |---|---|---|
@@ -11,6 +11,7 @@
 | `fibre_traces_input/` | The main test with the team's automatic fibre traces as one more input | `none`, `links` |
 | `imported_file/` | The main test done as the front page says: the link file imported into a villa store, then villa's own `fit_spiral.py` | `none`, `links`, `unnamed` (seed 101) |
 | `second_section/` | z 15,300 to 15,800, 2,053 links from `links/second_section_z15000-16000.csv` | `none`, `links` |
+| `three_windows/` | Three windows of 1,000 slices, links from the whole-scroll file, own script `python results/three_windows/table.py` | `none`, `links` |
 | `simpler_choice/` | The main test with 2,474 links at places chosen in a simpler way ([the links](simpler_choice/links.csv)) | `none`, `links`, `simpler` |
 | `other_counts/` | The 2,474 links of the main test with other turn counts | `none`, `links`, `plain`, `again`, `v3`, `turnlinks` |
 
@@ -21,7 +22,7 @@
 | `pairs.csv` | hand-marked pair of points | group of marks, marked turns, turns in each fit (right if it rounds to the marked number) |
 | `held_out_patches.csv` | patch that the fits did not see | area and the area that villa's own rule calls satisfied |
 | `fibre_traces.csv` | hand-made fibre trace | points, satisfied points, steps, steps that jump by half a turn or more |
-| `satisfied_points.csv` | hand-made mark: same-winding arc, fibre trace or relative winding mark | points, and the points that villa's own rule calls satisfied |
+| `satisfied_points.csv` | hand-made mark: same-winding arc, fibre trace or relative winding mark | points, and the points that villa's own rule calls satisfied; in `three_windows/` also whether the fits were given a patch of that trace (1 or 0) |
 
 `fit_settings.json` lists every setting of the main fits.
 
@@ -44,6 +45,9 @@ Every finished comparison is listed.
 | `shell_min_confidence` 0 | 74.6 %, 75.0 % | 83.2 %, 84.3 % | +9.0 (+5.4 to +13.4) |
 | Second section, 1,188 pairs in 35 groups | 81.1 %, 79.0 % | 81.7 %, 81.3 % | +1.5 (−2.2 to +4.7), no gain shown |
 | My counts at places chosen in a simpler way | 75.3 %, 76.0 % | 83.0 %, 82.0 % | +6.9 (+2.7 to +12.2) |
+| z 13,400 to 14,400, 607 pairs in 19 groups | 85.8 %, 87.3 % | 90.3 %, 90.6 % | +3.9 (−0.5 to +10.6), no gain shown |
+| z 8,000 to 9,000, 1,862 pairs in 32 groups | 67.7 %, 78.6 % | 89.2 %, 84.1 % | +13.5 (+10.8 to +16.2) |
+| z 9,900 to 10,900, 645 pairs in 34 groups, not clean | 72.6 %, 73.5 % | 81.4 %, 82.5 % | +8.9 (+2.7 to +16.2) |
 | Same links, counts from the team's model v3 | 75.3 %, 76.0 % | 82.5 %, 83.4 % | +7.3 (+4.1 to +11.7) |
 | Same links, counts from TurnLinks (seed 101) | 75.3 % | 82.5 % | +7.2 (+3.7 to +11.2) |
 | Same links, plain density counts (seed 101) | 75.3 % | 77.8 % | +2.5 (−3.2 to +9.4), no gain shown |
@@ -191,6 +195,32 @@ I made these fits with the same program as the main test. The published version,
 
 z 15,300 to 15,800. The fits there were already better without links, and the change with links could be chance. There is no gain on held-out patches (+0.7, −9.5 to +11.6) or hand-made fibre traces (−1.2, −4.9 to +3.0) either. Its 2,053 links were cut from a set made for z 15,000 to 16,000 in one piece, with the rules of the first section ([the file](../links/README.md#the-links-of-the-second-section)).
 
+## Three windows of 1,000 slices
+
+OneSheet and sheetvote test turn counts in three windows of this scroll, with a score made of three kinds of hand marks. I ran the same windows with and without my links: 30,000 steps, two seeds, default weights, the team's winding inference, and all verified patches given (none held out, as in those projects). The links are the ones of the [whole-scroll file](../links/whole_scroll/README.md) with both ends in the window, unchanged (12,031, 7,638 and 3,613). The fit cannot use those on cells that villa trims at the edge of the window. The rule, written before the first of these fits, is [here](three_windows/RULE.txt).
+
+| | z 13,400 to 14,400 | z 8,000 to 9,000 | z 9,900 to 10,900 |
+|---|---:|---:|---:|
+| Links used | 11,377 | 7,534 | 3,435 |
+| Score without links | 71.0, 75.1 | 67.3, 71.8 | 68.2, 68.0 |
+| Score with links | 79.3, 78.3 | 82.0, 75.6 | 74.4, 74.9 |
+| **Gain in score** | **+5.7 (+2.7 to +9.1)** | **+9.2 (+6.2 to +11.9)** | **+6.5 (+4.0 to +9.5)** |
+| of it: same-turn marks (arcs) | +11.9 (+6.2 to +17.9) | −0.3 (−4.0 to +3.1) | +3.9 (+0.1 to +8.5) |
+| of it: hand-made fibre traces | +1.8 (−2.1 to +5.7) | +4.5 (−0.1 to +9.1) | +3.3 (+0.6 to +6.1) |
+| of it: winding marks | +3.5 (−2.4 to +10.9) | +23.4 (+16.7 to +29.1) | +12.3 (+6.7 to +19.3) |
+| Gain with seed 101 and with seed 211 | +8.2, +3.2 | +14.6, +3.8 | +6.2, +6.9 |
+| Area of the given patches satisfied, without links | 70.4, 71.6 % | 76.4, 75.3 % | 69.5, 76.1 % |
+| The same with links | 77.1, 76.0 % | 82.7, 83.4 % | 83.7, 83.0 % |
+| Marked pairs with the right count, points | +3.9 (−0.5 to +10.6) | +13.5 (+10.8 to +16.2) | +8.9 (+2.7 to +16.2) |
+
+All three together: +7.2 points (+5.5 to +8.9). Without the third window: +7.5 (+5.3 to +9.7).
+
+- **How clean the windows are.** z 13,400 to 14,400 comes first, as the rule says. z 8,000 to 9,000 contains the section of my main test, whose result I knew. In z 9,900 to 10,900 all marked groups belong to those that trained the score that ranks my links, so its winding marks are no fair test. I had looked at marked pairs from all three while designing the method.
+- **In the first window** most of the gain comes from same-turn marks, and there are only 8 of them. On the marked pairs alone no gain is shown there.
+- **Seeds.** With seed 211 alone the gain in the first two windows could be chance (−0.1 to +6.7 and −0.4 to +7.9).
+- **Fibres.** About three quarters of the hand-made traces (207 of 264, 137 of 179 and 210 of 271) have a verified patch that the fits were given. On the others no gain is shown: −0.0 (−4.2 to +4.1), +0.4 (−4.3 to +4.8) and −0.6 (−3.8 to +2.6).
+- **The other projects.** OneSheet reports +6.7 (+4.6 to +9.1) for its counts on verified patches, and sheetvote +6.9 (+4.8 to +9.0) for those of sheetwalk. Their patches, marks, settings and villa version differ from mine, so this does not show which count is better.
+
 ## Other turn counts
 
 These fits use the 2,474 places that PatchTies chose, with counts from other tools. Three good counts do about equally well: mine give +0.3 points over those of v3 (−0.2 to +0.9), and a repeat of my own fit differs by 0.5. The fit with the plain count is 5.3 points worse than mine (+1.4 to +9.4, one seed).
@@ -223,7 +253,7 @@ OneSheet and sheetvote score the mean share of satisfied points on arcs, fibres 
 | With the team's fibre traces | 64.2 | 68.6 | +4.4 (+2.0 to +6.6) |
 | Second section (no arcs there, so two shares) | 71.5 | 71.1 | −0.4 (−3.2 to +2.6), no gain shown |
 
-Means of both seeds. At weight 50 the two seeds gain 15.1 and 0.9, so that row is uncertain. This is a second reading of the same fits, not a new test: I had seen the shares of the main fits before I wrote this rule down. In the row with the team's traces, the share on hand-made traces is not a fair test, for the reason given [above](#with-the-teams-fibre-traces). OneSheet reports +6.7 (+4.6 to +9.1) for its counts on verified patches, as the mean of three windows of 1,000 slices, one of which contains my first section. The patch sets and villa versions differ, so this is only a rough comparison.
+Means of both seeds. At weight 50 the two seeds gain 15.1 and 0.9, so that row is uncertain. This is a second reading of the same fits, not a new test: I had seen the shares of the main fits before I wrote this rule down. In the row with the team's traces, the share on hand-made traces is not a fair test, for the reason given [above](#with-the-teams-fibre-traces). OneSheet reports +6.7 (+4.6 to +9.1) for its counts on verified patches, as the mean of three windows of 1,000 slices, one of which contains my first section. The patch sets and villa versions differ, so this is only a rough comparison. My own fits in those three windows are [above](#three-windows-of-1000-slices).
 
 ## The picture of all pairs
 

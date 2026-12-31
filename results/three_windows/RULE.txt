@@ -1,0 +1,29 @@
+RULE for the three-window test (written 30 Dec 2026, 04:28 Pacific by the clock of the workstation, before any fit of this test was started and before any score of these windows was seen)
+
+QUESTION  How much do the PatchTies links add to verified patches in the test that two public projects (OneSheet, sheetvote) used: three windows of PHerc. Paris 4, 1,000 slices each, scored on three kinds of hand marks?
+
+WINDOWS  z 13,400 to 14,400, z 8,000 to 9,000, z 9,900 to 10,900. They were chosen by the other projects, not by us.
+  z 13,400 to 14,400  the only window with no known tie to the design of our links beyond what is said under KNOWN BEFORE. It goes first and counts most.
+  z 8,000 to 9,000    contains our first section (z 8,500 to 9,000), whose result we know.
+  z 9,900 to 10,900   NOT CLEAN: the score that ranks the links was trained on 38 marked groups at z 10,000 to 11,000. It is reported apart and never alone as evidence.
+
+ARMS  "none": verified patches of the October 2026 release that touch the window, their overlaps from villa's own detector, published normals, outer shell, published winding rays, umbilicus. "links": the same plus our links with both ends in the window, taken unchanged from the whole-scroll file (w/dec/winding/whole/links_whole, 122,423 links). No patch is held out (the other projects held none out). No fibres, tracks, hand-made points or gradient maps in any arm. The other projects do the same, but with other patches, see below.
+FIT  villa 521da2e, stock settings, 30,000 steps, the numbers of samples per step scaled with the number of slices by villa's own rule, shell_min_confidence at its default 0.25. Seeds 101, then 211. A fit that crashes is started again with the same command.
+
+SCORE  villa's own rule for a satisfied mark: within 0.45 winding and 6 voxels (58 micrometres). Kinds: arcs = same_windings.json, fibres = eval_fibers, marks = relative_windings.json. For each kind satisfied points / all points in the window; score of a window = plain mean of the three kinds; score of the test = plain mean of the windows. All annotations with a strip of at least two points in the window count, also those at z 10,000 to 11,000.
+  Interval: whole annotations redrawn within each kind and window, 10,000 draws, numpy default_rng(0), seeds averaged first, then kinds, then windows; 2.5 and 97.5 percentile.
+SECOND SCORE  marked pairs with the right number of turns (rounded fitted difference equals the marked one, up to 6 turns apart, both points in the window), 95 % interval from 20,000 draws of whole annotation groups, as in results/table.py. In z 9,900 to 10,900 also without the groups the link score was trained on.
+
+MAIN NUMBERS  (1) gain of links over none at z 13,400 to 14,400, three-kinds score, mean of the seeds. (2) mean gain over the three windows, with the warning about z 9,900 to 10,900, and beside it the mean of the two other windows.
+  HOLDS       the 95 % interval lies above 0
+  NOT SHOWN   the interval contains 0
+  WORSE       the interval lies below 0
+ALSO REPORTED WHATEVER THEY SHOW  every window, every kind, every seed, pairs, fibres on a patch the fit was given and fibres that are not, share of the given patches satisfied, how many links were usable.
+
+COMPARISON WITH THE OTHER PROJECTS  Only gains against the own baseline can be set side by side, not levels: they used an older set with more patches, villa 5a4388f, other settings for the given counts, and one to three seeds. Their published gains with verified patches: OneSheet's count +6.7 (+4.6 to +9.1), sheetwalk's numbers in sheetvote's run +6.9 (+4.8 to +9.0). A claim to be better than they are needs an interval of the difference; this test cannot give one, because their fits are not here. So no such claim will be made.
+
+KNOWN BEFORE  First section z 8,500 to 9,000 (one fifth of the patches held out): 63.0 without and 71.3 with links in this unit, gain +8.3 (+4.2 to +12.7). Share of marked pairs that agree with our links where a link joins their patches: 13,000 to 13,500 284 of 287, 13,500 to 14,000 267 of 280, 14,000 to 14,500 377 of 380 (whole-scroll README). The counting method was compared on marked pairs from all heights outside z 10,000 to 11,000 while it was designed, so the marks of all three windows had been looked at as pairs. The other projects' own results for these windows are public and were read.
+A CAUTION ABOUT THE FIBRES  The October release holds patches grown from some of the hand-traced fibres that serve as marks. Those fibres are not hidden from the fits, with or without links. They are counted, as in the original test, and shown apart.
+
+NOT ALLOWED  other windows, other link gates, other settings, more seeds until it works, leaving out marks. If fits are missing at the deadline, that is said, and what is there is reported.
+IF A 1,000-SLICE FIT WOULD TAKE MORE THAN 4 HOURS  the 500 slices of each window with most marks are used instead, chosen by count only.

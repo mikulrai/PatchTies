@@ -1,6 +1,6 @@
 # Run the fits yourself
 
-`fit.py` runs villa's spiral fit on one window of PHerc. Paris 4, with or without links. It is the program form of the harness that made the fits in `results/`. It repeats the main test, the tests with other weights and the second section. The fits in `confidence_0/`, `without_inference/` and `fibre_traces_input/` and those with other turn counts cannot be repeated from here: there is no option for `shell_min_confidence`, for switching the winding inference off or for reading fibre traces, and the link tables with other counts are not included. With the same seed it gives the fit the same patches, points and rays at every step, so two fits differ only by the links.
+`fit.py` runs villa's spiral fit on one window of PHerc. Paris 4, with or without links. It is the program form of the harness that made the fits in `results/`. It repeats the main test, the tests with other weights and the second section. The fits in `confidence_0/`, `without_inference/` and `fibre_traces_input/` and those with other turn counts cannot be repeated from here: there is no option for `shell_min_confidence`, for switching the winding inference off or for reading fibre traces, and the link tables with other counts are not included. It cannot repeat the fits in `three_windows/` either: it always holds out one patch in five, and there none was held out. With the same seed it gives the fit the same patches, points and rays at every step, so two fits differ only by the links.
 
 ```
 git clone https://github.com/ScrollPrize/villa && git -C villa checkout 521da2e0150349d3cbff46c549b5cec9ed479a37
@@ -44,7 +44,7 @@ python fit/prepare.py --window 15300 15800 --out inputs
 $P fit/fit.py --window 15300 15800 --seed 101 --out runs/second_links_101 --links links/second_section_z15000-16000.csv
 ```
 
-The overlaps of this window are in the folder too. Of the 5,033 links in the file the fit takes the 2,053 that lie in the window on cells it keeps. villa scales the number of samples per step with the height of the window. Only windows of 500 slices have been run.
+The overlaps of this window are in the folder too. Of the 5,033 links in the file the fit takes the 2,053 that lie in the window on cells it keeps. villa scales the number of samples per step with the height of the window. With this program only windows of 500 slices have been run.
 
 ## What differs from villa's `fit_spiral.py`
 

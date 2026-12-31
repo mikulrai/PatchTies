@@ -2,7 +2,7 @@
 
 122,423 automatic winding links between verified patches, z 4,500 to 18,500 (9.6 µm voxels), made with the `make` command of this repository from the October 2026 spiral release (`20260411134726-spiral-dataset-20261019084150`). They touch 14,484 of its 22,563 verified patches. No person checked the links of this file, and some are wrong.
 
-**No fit has used this set yet.** The 2,474 links of the fits in the main README leave one fifth of the patches out. This set uses all patches. Of the 2,474 links, 2,325 are also in the window file z 8,500 to 9,000 and 2,155 in the joined file, with the same count. [Which file to import](../README.md).
+**No fit has used this whole set yet.** Fits of three windows used 22,346 of its links ([result](../../results/README.md#three-windows-of-1000-slices)). The 2,474 links of the fits in the main README leave one fifth of the patches out. This set uses all patches. Of the 2,474 links, 2,325 are also in the window file z 8,500 to 9,000 and 2,155 in the joined file, with the same count. [Which file to import](../README.md).
 
 | File | Content |
 |---|---|
