@@ -1,0 +1,33 @@
+RULE for the test of PatchTies links in villa's winding graph (written 30 December 2026, before any solve of this slab was run or scored)
+
+QUESTION  Do the PatchTies links make the winding solve of villa's winding graph pipeline (docs/wgraph-unwrap-pipeline.md, commit 521da2e) count turns better on PHerc. Paris 4?
+
+SLAB  Base voxels z 33,800 to 36,200 of volume 20260411134726, all of x and y. That is z 8,450 to 9,050 at 9.6 um. Fibres end at this box, as in the documented slab trace. The test marks lie in z 8,500 to 9,000.
+
+TWO SETTINGS, both reported
+  FULL   the documented slab run: fibres traced with slab/trace.json (box changed to this slab), folds and the winding-distance classifier on. This is the main one.
+  LIGHT  the published automatic traces (fibers.afv of 13 October 2026) cut at the box, Lasagna winding distances (the packaged default of vc_wgraph winding), no fold weights. It needs no long tracing and no embedding.
+  If FULL cannot be finished, LIGHT is the result and the report says so. LIGHT is never called the documented run.
+Changed for this machine in both: workers, share of memory for the cache, VRAM budget. These do not enter the equations.
+
+ARMS, same fibres, constraints, signs and solver settings in all three
+  D  the solve as documented
+  P  D + the 1,505 verified patches of the PatchTies fits as nodes (villa's own "surfaces" input: contacts and overlaps, weights 1)
+  L  P + the 2,468 published links of z 8,500 to 9,000 (links/paris4_z8500-9000.csv): one equation per linked pair of patches, turns as published
+P is there because links need patches: only L minus P is the effect of the links alone.
+
+LINK WEIGHT  1, 10, 100 and 1000 are tried. The weight is chosen on marked groups that are not in the test: the groups with a marked pair inside z 8,450 to 9,050 but none inside 8,500 to 9,000 (groups 30, 31, 32, 33, 34; 429 pairs). Most pairs right wins, a tie goes to the smaller weight. They lie close together, so this choice is weak; the test result of every weight is printed too. The deciding result is the chosen weight only.
+
+SCORE  The 1,244 hand-marked pairs in 24 groups of next/results/pairs.csv, made by the same function (marked_pairs in fit/fit.py).
+  Reader (one for all arms): villa's vc_winding_map on the solved fibres of the arm, documented cells 8000 to 250, inside the slab box. The spiral coordinate of the map is read at both marks. A pair is right when the difference, rounded, is the marked number of turns, as in the fits. A mark outside the map counts as wrong in that arm.
+  Check with a second reader: the fibre nearest to each mark across the sheet, within 64 base voxels; pairs without one are left out and counted. It cannot overrule the first.
+  Interval: 20,000 draws of whole groups, random seed 0, same draws for all arms, 95 %, as in fit/score.py.
+
+WORDS  A minus B is "better" when the interval is above 0, "worse" when it is below 0, else "no difference shown".
+  "The links improve the winding graph" may be said only if both L minus D and L minus P are better in FULL (in LIGHT, if FULL is missing, with that said).
+
+ALSO REPORTED WHATEVER THEY SHOW  every weight, both readers, pairs changed right to wrong and wrong to right, number of groups up and down, the share of crossings each solve satisfies, links and overlaps met by each solve.
+
+NOT ALLOWED  another weight, reader, patch set or link file after a test score was seen, unless it is named as later work. Leaving out groups. A run that crashes is started again with the same settings.
+
+KNOWN BEFORE  The spiral fits: 937 and 945 pairs right without links, 1,034 and 1,038 with. The marks were looked at while PatchTies was designed, so this is not a blind test. The team's fields and the classifier may have been made with knowledge of the same places. No score of any winding graph solve of this slab has been seen.

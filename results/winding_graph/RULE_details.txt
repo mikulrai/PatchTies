@@ -1,0 +1,9 @@
+DETAILS the rule left open (written 31 December 2026, before any solve of this slab was run or scored; RULE.txt itself is unchanged)
+
+1  "as in the fits": the turns between two marks are the difference of (spiral coordinate minus winding phase), with one turn added or taken where the two marks lie on either side of the phase's zero. This is what fit/fit.py does (shifted radius plus the crossing step). It takes out the small angle between the marks.
+2  "outside the map": a mark whose cell of the finest level, and of any coarser level below it, is missing. Marks in the hollow core are not treated differently.
+3  Second reader: fibre points of the 16-voxel cache within 256 base voxels of the mark; of those at most 64 away along the fibre point's normal, the one with the least (distance along the normal)^2 + (distance along the sheet / 4)^2. Pairs are compared only where every arm has a fibre for both marks.
+4  Marks and links are given in 9.6 um voxels; base voxel = 4 times that. No half-voxel shift is applied to either.
+5  Code: score_wgraph.py, sha256 below. Tested only on an ideal spiral made up for the test (both directions of winding, marks across the seam): all turns came back exact.
+015630d2cddaecbb15ac050ba6d547b4bbf3b0de2dbc59369926937c3dd5007f  score_wgraph.py
+Wed Dec 30 20:48:08 UTC 2026

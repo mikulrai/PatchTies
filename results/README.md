@@ -12,6 +12,7 @@
 | `imported_file/` | The main test done as the front page says: the link file imported into a villa store, then villa's own `fit_spiral.py` | `none`, `links`, `unnamed` (seed 101) |
 | `second_section/` | z 15,300 to 15,800, 2,053 links from `links/second_section_z15000-16000.csv` | `none`, `links` |
 | `three_windows/` | Three windows of 1,000 slices, links from the whole-scroll file, own script `python results/three_windows/table.py` | `none`, `links` |
+| `winding_graph/` | The marked pairs in a light version of villa's winding graph, not a spiral fit | `none`, `patches`, `links_w1` to `links_w1000` |
 | `simpler_choice/` | The main test with 2,474 links at places chosen in a simpler way ([the links](simpler_choice/links.csv)) | `none`, `links`, `simpler` |
 | `other_counts/` | The 2,474 links of the main test with other turn counts | `none`, `links`, `plain`, `again`, `v3`, `turnlinks` |
 
@@ -220,6 +221,25 @@ All three together: +7.2 points (+5.5 to +8.9). Without the third window: +7.5 (
 - **Seeds.** With seed 211 alone the gain in the first two windows could be chance (−0.1 to +6.7 and −0.4 to +7.9).
 - **Fibres.** About three quarters of the hand-made traces (207 of 264, 137 of 179 and 210 of 271) have a verified patch that the fits were given. On the others no gain is shown: −0.0 (−4.2 to +4.1), +0.4 (−4.3 to +4.8) and −0.6 (−3.8 to +2.6).
 - **The other projects.** OneSheet reports +6.7 (+4.6 to +9.1) for its counts on verified patches, and sheetvote +6.9 (+4.8 to +9.0) for those of sheetwalk. Their patches, marks, settings and villa version differ from mine, so this does not show which count is better.
+
+## In villa's winding graph
+
+On 29 December villa got [a new way to unroll this scroll](https://github.com/ScrollPrize/villa/blob/main/vesuvius/docs/wgraph-unwrap-pipeline.md). It counts turns with a graph of fibre traces instead of fitting a spiral. I tried the links in it at z 8,500 to 9,000, on the same 1,244 pairs, with one solve per row. The rule was written before the first solve: [rule](winding_graph/RULE.txt), [details](winding_graph/RULE_details.txt).
+
+This is a light version, not the run that the team documents. It has the public fibre traces of 13 October and the Lasagna distances. It leaves out the team's own trace of the section, the fold weights and the distance classifier, which I could not run in time.
+
+| Solve | Pairs right of 1,244 |
+|---|---:|
+| Without patches or links | 1,033 (83.0 %) |
+| With the 1,505 verified patches | 1,032 (83.0 %) |
+| **With the patches and the links, weight 10** | **1,029 (82.7 %)** |
+| The same, weight 1, 100, 1,000 | 1,032, 1,031, 1,034 |
+
+No gain is shown: the links alone change the result by −0.2 points (−1.1 to +0.6). The rule chose weight 10 on 429 other pairs. No other weight shows a difference either. A likely reason is that the graph with the patches already agrees with 2,364 of the 2,468 links (95.8 %) without being given them.
+
+The light graph without links gets more pairs right than the default fits without links (937 and 945) and fewer than the fits at weight 150 (1,151 and 1,153). I made this comparison after I had seen the scores, and it says nothing about the documented run.
+
+[winding_graph/pairs.csv](winding_graph/pairs.csv) has the turns of every pair in each solve. villa's solver takes no links between patches, so I changed it to accept them. That change is not in this repository.
 
 ## Other turn counts
 
